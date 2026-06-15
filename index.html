@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecnologia que Une — Inclusão Digital Sustentável | Cabo de Santo Agostinho/PE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ──────────────────────────────────── */
+:root{
+  --teal:#0B5E59; --teal-d:#073F3C; --teal-l:#E4F0EE;
+  --sand:#F6EFE2; --sand2:#EDE3D1; --line:#D8CDB8;
+  --terra:#E07A5F; --terra-d:#C75F45;
+  --ink:#1F2D2A; --muted:#4D6360; --white:#FFFDF8;
+  --green:#3F8F5B; --green-l:#EAF3E9;
+  --r:16px; --r-sm:10px;
+  --shadow:0 2px 12px rgba(0,0,0,.08);
+  --max:1180px;
+}
+/* ── RESET ───────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:18px;}
+body{font-family:'Atkinson Hyperlegible',Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.65;}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;line-height:1.15;color:var(--teal-d);}
+a{color:var(--teal-d);}
+img,svg{display:block;max-width:100%;}
+ul{list-style:none;}
+/* focus */
+:focus-visible{outline:3px solid #1A73E8;outline-offset:3px;}
+/* skip */
+.skip{position:absolute;left:-9999px;top:0;background:var(--teal-d);color:#fff;padding:12px 20px;z-index:9999;border-radius:0 0 8px 0;font-weight:700;}
+.skip:focus{left:0;}
+
+/* ── LAYOUT ──────────────────────────────────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px;}
+section{padding:60px 0;}
+.eyebrow{display:inline-block;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:13px;color:var(--terra-d);margin-bottom:10px;}
+.section-title{font-size:clamp(26px,4vw,34px);margin-bottom:12px;}
+.section-sub{max-width:58ch;color:var(--muted);margin-bottom:32px;font-size:17px;}
+
+/* ── A11Y BAR ────────────────────────────────── */
+.a11y-bar{background:var(--teal-d);padding:8px 0;font-size:14px;color:#cde6e3;}
+.a11y-bar .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.a11y-btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 12px;font:700 14px 'Atkinson Hyperlegible',sans-serif;cursor:pointer;transition:background .15s;}
+.a11y-btn:hover,.a11y-btn[aria-pressed=true]{background:var(--terra);}
+
+/* ── HEADER ──────────────────────────────────── */
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:200;box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.brand-icon{width:42px;height:42px;flex:none;}
+.brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--teal-d);line-height:1.1;}
+.brand-name small{display:block;font-family:inherit;font-weight:400;font-size:11px;color:var(--muted);}
+.primary-nav ul{display:flex;gap:4px;flex-wrap:wrap;}
+.primary-nav a{display:inline-block;padding:8px 12px;text-decoration:none;font-weight:700;font-size:15px;color:var(--teal-d);border-radius:8px;}
+.primary-nav a:hover{background:var(--sand2);}
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--teal-d);border-radius:2px;transition:transform .2s;}
+.mobile-nav{display:none;background:var(--white);border-top:1px solid var(--line);padding:12px 0;}
+.mobile-nav.open{display:block;}
+.mobile-nav a{display:block;padding:11px 20px;font-weight:700;color:var(--teal-d);text-decoration:none;border-bottom:1px solid var(--line);}
+.mobile-nav a:last-child{border-bottom:none;}
+
+/* ── HERO ────────────────────────────────────── */
+.hero{background:linear-gradient(160deg,var(--teal-d) 0%,var(--teal) 100%);color:#fff;padding:64px 0 80px;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;}
+.hero h1{color:#fff;font-size:clamp(30px,4.5vw,46px);margin-bottom:16px;max-width:14ch;}
+.hero .lede{font-size:18px;max-width:40ch;margin-bottom:28px;color:rgba(255,255,255,.88);}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{display:inline-block;font-weight:700;text-decoration:none;border-radius:var(--r-sm);padding:13px 24px;font-size:17px;font-family:inherit;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .1s;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--terra);color:#fff;}
+.btn-primary:hover{background:var(--terra-d);}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);}
+.btn-ghost:hover{background:rgba(255,255,255,.1);}
+/* bridge SVG */
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.2));}
+
+/* ── STATS ───────────────────────────────────── */
+.stats{background:var(--white);}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.stat-card{background:var(--sand);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);}
+.stat-num{font-family:'Fraunces',serif;font-size:42px;font-weight:700;color:var(--teal-d);margin-bottom:6px;}
+.stat-card p{font-size:15px;color:var(--muted);}
+
+/* ── AUDIENCE ────────────────────────────────── */
+.audience{background:var(--sand2);}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.pcard{background:var(--white);border-radius:var(--r);padding:26px;border:1px solid var(--line);box-shadow:var(--shadow);}
+.pcard-icon{width:52px;height:52px;border-radius:12px;background:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.pcard-icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;}
+.pcard h3{font-size:19px;margin-bottom:8px;}
+.pcard p{font-size:15px;color:var(--muted);}
+
+/* ── FEATURES ────────────────────────────────── */
+.features{background:var(--white);}
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.feat{background:var(--sand);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 22px 58px;position:relative;}
+.feat-num{position:absolute;left:18px;top:22px;font-family:'Fraunces',serif;font-weight:700;color:var(--terra);font-size:22px;}
+.feat h3{font-size:18px;margin-bottom:6px;}
+.feat p{font-size:15px;color:var(--muted);}
+
+/* ── LEARN TABS ──────────────────────────────── */
+.learn{background:var(--teal-d);color:#fff;}
+.learn .section-title,.learn .eyebrow{color:#fff;}
+.learn .section-sub{color:#c5deda;}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.tab-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:9px 18px;font:700 15px 'Atkinson Hyperlegible',sans-serif;cursor:pointer;}
+.tab-btn[aria-selected=true]{background:var(--terra);border-color:var(--terra);}
+.tab-panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:26px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start;}
+.tab-panel[hidden]{display:none;}
+.tab-panel h3{color:#fff;font-size:22px;margin-bottom:12px;}
+.tab-panel ul{padding-left:20px;list-style:disc;}
+.tab-panel li{margin-bottom:8px;font-size:15px;color:#d8edea;}
+.prog-wrap{background:rgba(255,255,255,.08);border-radius:12px;padding:18px;}
+.prog-label{font-size:14px;font-weight:700;color:#c5deda;margin-bottom:8px;}
+.prog-bar{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:4px 0 6px;}
+.prog-fill{height:100%;background:var(--terra);border-radius:999px;transition:width .6s ease;}
+.prog-pct{font-size:13px;color:#a8cbc7;}
+
+/* ── MAP ─────────────────────────────────────── */
+.map-section{background:var(--sand2);}
+.map-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start;}
+.map-art{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);}
+.map-art svg{width:100%;height:auto;}
+.point-list{display:grid;gap:12px;margin-top:4px;}
+.point-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:15px;}
+.dot{width:13px;height:13px;border-radius:50%;flex:none;margin-top:4px;}
+.dot-g{background:var(--green);}
+.dot-b{background:var(--teal);}
+.dot-o{background:var(--terra);}
+
+/* ── ACCESSIBILITY ───────────────────────────── */
+.a11y-section{background:var(--white);}
+.check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.check{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;background:var(--sand);}
+.check svg{flex:none;width:26px;height:26px;stroke:var(--green);fill:none;stroke-width:2.5;margin-top:2px;}
+.check p{font-size:15px;}
+
+/* ── APOIO ÀS ESCOLAS ────────────────────────── */
+.escolas-section{background:var(--white);}
+.escola-bloco{margin-bottom:40px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.escola-bloco:last-of-type{margin-bottom:0;}
+.escola-bloco-header{display:flex;align-items:center;gap:12px;background:var(--teal-l);padding:18px 24px;border-bottom:1px solid var(--line);}
+.escola-bloco-header h3{font-size:20px;color:var(--teal-d);margin:0;}
+.escola-icone{font-size:26px;flex:none;}
+.escola-intro{padding:16px 24px 4px;font-size:15px;color:var(--muted);}
+.escola-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);}
+.escola-card{padding:20px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;}
+.escola-card:last-child{border-right:none;}
+.escola-card-topo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:2px;}
+.escola-tag{background:var(--teal-l);color:var(--teal-d);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;}
+.escola-etapa{font-size:12px;color:var(--muted);font-weight:700;}
+.escola-card h4{font-family:'Fraunces',serif;font-size:16px;color:var(--ink);line-height:1.2;}
+.escola-card p{font-size:14px;color:var(--muted);flex:1;}
+.escola-fonte{font-size:12px;color:var(--teal-d);font-weight:700;}
+.escola-link{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:var(--terra-d);text-decoration:none;}
+.escola-link:hover{text-decoration:underline;}
+.escola-dica{background:var(--sand);border-top:1px solid var(--line);padding:14px 24px;font-size:14px;color:var(--ink);}
+.escola-plataformas{display:grid;gap:0;border-top:1px solid var(--line);}
+.escola-plat-item{display:flex;gap:16px;align-items:flex-start;padding:16px 24px;border-bottom:1px solid var(--line);}
+.escola-plat-item:last-child{border-bottom:none;}
+.escola-plat-logo{font-size:28px;flex:none;width:40px;text-align:center;}
+.escola-plat-item strong{display:block;color:var(--teal-d);margin-bottom:4px;font-size:15px;}
+.escola-plat-item p{font-size:14px;color:var(--muted);}
+.escola-plat-item a{color:var(--terra-d);font-weight:700;}
+.escola-aviso{display:flex;gap:12px;align-items:flex-start;background:var(--sand2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:28px;font-size:14px;color:var(--muted);}
+.escola-aviso span{font-size:22px;flex:none;}
+@media(max-width:860px){
+  .escola-cards{grid-template-columns:1fr;}
+  .escola-card{border-right:none;border-bottom:1px solid var(--line);}
+  .escola-card:last-child{border-bottom:none;}
+}
+
+/* ── SIGN UP ─────────────────────────────────── */
+.signup{background:linear-gradient(180deg,var(--sand2),var(--sand));}
+.form-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;max-width:660px;margin:0 auto;box-shadow:var(--shadow);}
+.form-row{display:grid;gap:6px;margin-bottom:18px;}
+label{font-weight:700;font-size:15px;}
+input,select{font-family:inherit;font-size:16px;padding:11px 13px;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--white);color:var(--ink);width:100%;}
+input:focus,select:focus{border-color:var(--teal);outline:none;}
+.hint{font-size:13px;color:var(--muted);}
+fieldset{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:20px;}
+legend{font-weight:700;font-size:15px;padding:0 6px;}
+.radio-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;}
+.radio-row label{font-weight:400;display:flex;align-items:center;gap:7px;cursor:pointer;}
+.form-success{display:none;background:var(--green-l);border:1px solid var(--green);color:#1b4a2e;border-radius:10px;padding:14px;margin-top:16px;font-weight:700;}
+.form-success.show{display:block;}
+
+/* ── MODAL (login) ───────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:20px;padding:32px;width:100%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,.2);position:relative;}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;}
+.modal-close:hover{color:var(--ink);}
+.modal h2{font-size:24px;margin-bottom:20px;}
+.modal-tabs{display:flex;gap:8px;margin-bottom:22px;border-bottom:2px solid var(--line);padding-bottom:0;}
+.modal-tab{background:none;border:none;font:700 16px 'Atkinson Hyperlegible',sans-serif;color:var(--muted);padding:8px 4px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.modal-tab.active{color:var(--teal-d);border-bottom-color:var(--teal-d);}
+.modal-panel{display:none;}
+.modal-panel.active{display:block;}
+.modal .btn-primary{width:100%;text-align:center;margin-top:6px;}
+.or-divider{text-align:center;color:var(--muted);font-size:14px;margin:14px 0;position:relative;}
+.or-divider::before,.or-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--line);}
+.or-divider::before{left:0;}
+.or-divider::after{right:0;}
+
+/* ── FOOTER ──────────────────────────────────── */
+footer{background:var(--teal-d);color:#b8d8d5;padding:48px 0 24px;font-size:14.5px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:28px;}
+footer h4{color:#fff;font-size:17px;margin-bottom:10px;}
+footer a{color:#a4ccc8;text-decoration:none;}
+footer a:hover{color:#fff;}
+footer ul{display:grid;gap:7px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;}
+
+/* ── AUTH STATE ──────────────────────────────── */
+.auth-gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.25);border-radius:var(--r);padding:40px 24px;text-align:center;min-height:200px;}
+.auth-gate .lock-icon{font-size:48px;margin-bottom:6px;}
+.auth-gate p{color:#c5deda;font-size:16px;max-width:36ch;}
+.auth-gate .btn-primary{background:var(--terra);padding:11px 28px;}
+
+/* ── AULA MODAL ──────────────────────────────── */
+.aula-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:600;align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto;}
+.aula-overlay.open{display:flex;}
+.aula-modal{background:var(--white);border-radius:20px;width:100%;max-width:820px;margin:auto;box-shadow:0 8px 50px rgba(0,0,0,.3);position:relative;overflow:hidden;}
+.aula-header{background:var(--teal-d);color:#fff;padding:24px 28px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.aula-header h2{color:#fff;font-size:22px;line-height:1.2;}
+.aula-header .badge-duracao{background:var(--terra);color:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;white-space:nowrap;}
+.aula-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1;flex:none;}
+.aula-body{padding:28px;font-size:16px;line-height:1.8;color:var(--ink);}
+.aula-body h3{color:var(--teal-d);font-size:19px;margin:24px 0 10px;}
+.aula-body h3:first-child{margin-top:0;}
+.aula-body p{margin-bottom:14px;color:#2d3f3c;}
+.aula-body ul{padding-left:22px;list-style:disc;margin-bottom:16px;}
+.aula-body ul li{margin-bottom:8px;color:#2d3f3c;}
+.aula-body .destaque{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;font-weight:600;}
+.aula-body .alerta{background:#fff3e0;border-left:4px solid var(--terra);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;}
+.aula-body .quiz{background:var(--green-l);border:1px solid var(--green);border-radius:12px;padding:18px;margin:22px 0;}
+.aula-body .quiz h4{color:var(--green);margin-bottom:10px;font-size:16px;}
+.aula-body .fonte{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:12px;}
+.aula-footer{padding:18px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.aula-nav-btn{background:var(--teal-d);color:#fff;border:none;border-radius:var(--r-sm);padding:10px 22px;font:700 15px 'Atkinson Hyperlegible',sans-serif;cursor:pointer;}
+.aula-nav-btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed;}
+.aula-nav-btn.concluir{background:var(--green);}
+
+/* ── TRILHA AULAS LIST ───────────────────────── */
+.aulas-list{display:grid;gap:10px;margin-top:16px;}
+.aula-item{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;transition:background .15s;}
+.aula-item:hover{background:rgba(255,255,255,.15);}
+.aula-item.concluida{border-color:var(--green);background:rgba(63,143,91,.15);}
+.aula-info{flex:1;}
+.aula-num{font-size:12px;font-weight:700;color:var(--terra);margin-bottom:3px;text-transform:uppercase;}
+.aula-titulo{font-size:15px;color:#fff;font-weight:700;}
+.aula-dur{font-size:13px;color:#a8cbc7;margin-top:3px;}
+.aula-status{font-size:20px;flex:none;}
+
+/* ── HEADER USER BADGE ───────────────────────── */
+.user-badge{display:none;align-items:center;gap:8px;background:var(--teal-l);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:700;color:var(--teal-d);}
+.user-badge .avatar{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.user-badge.show{display:flex;}
+#btnSair{background:none;border:none;font-size:13px;color:var(--muted);cursor:pointer;margin-left:4px;text-decoration:underline;}
+
+/* ── HIGH CONTRAST ───────────────────────────── */
+body.high-contrast{
+  --ink:#000;--sand:#fff;--sand2:#fff;--white:#fff;
+  --line:#000;--teal:#004B47;--teal-d:#003330;
+  --terra:#8B2212;--terra-d:#6E1A0E;--muted:#222;
+}
+body.high-contrast header{border-bottom:2px solid #000;}
+body.high-contrast .hero{background:#003330;}
+body.high-contrast a,body.high-contrast .navlink{text-decoration:underline;}
+
+/* ── LARGE TEXT ──────────────────────────────── */
+body.large-text{font-size:21px;}
+body.large-text .hero h1{font-size:clamp(34px,5vw,52px);}
+body.large-text .section-title{font-size:clamp(30px,4.5vw,40px);}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-art{display:none;}
+  .stats-grid,.card-grid,.feat-grid,.check-grid{grid-template-columns:1fr;}
+  .tab-panel{grid-template-columns:1fr;}
+  .map-layout{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .primary-nav{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:600px){
+  section{padding:44px 0;}
+  .form-card{padding:22px 16px;}
+  .modal{padding:22px 18px;}
+  .radio-row{flex-direction:column;gap:10px;}
+  .cta-row{flex-direction:column;}
+  .btn{text-align:center;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo principal</a>
+
+<!-- A11Y BAR -->
+<div class="a11y-bar" role="region" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap">
+    <span>Acessibilidade:</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="a11y-btn" id="btnFont" aria-pressed="false">A+ Texto maior</button>
+      <button class="a11y-btn" id="btnContrast" aria-pressed="false">◐ Alto contraste</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header role="banner">
+  <div class="wrap nav-row">
+    <a class="brand" href="#main" aria-label="Tecnologia que Une — página inicial">
+      <svg class="brand-icon" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="13" cy="22" r="10" fill="#0B5E59"/>
+        <circle cx="31" cy="22" r="10" fill="#E07A5F"/>
+        <rect x="13" y="19" width="18" height="6" fill="#F6EFE2"/>
+      </svg>
+      <span class="brand-name">Tecnologia que Une<small>Inclusão Digital Sustentável sem Fronteiras · Cabo de Santo Agostinho/PE</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#sobre">O Projeto</a></li>
+        <li><a href="#publico">Para Quem</a></li>
+        <li><a href="#solucao">Plataforma</a></li>
+        <li><a href="#aprender">Trilhas</a></li>
+        <li><a href="#escolas">Escolas</a></li>
+        <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+        <li><a href="#participar">Participar</a></li>
+      </ul>
+    </nav>
+    <div class="user-badge" id="userBadge">
+      <div class="avatar" id="userAvatar">?</div>
+      <span id="userNomeNav">Usuário</span>
+      <button id="btnSair" onclick="sairConta()">Sair</button>
+    </div>
+    <button class="hamburger" aria-controls="mobileNav" aria-expanded="false" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <a href="#sobre">O Projeto</a>
+    <a href="#publico">Para Quem</a>
+    <a href="#solucao">Plataforma</a>
+    <a href="#aprender">Trilhas</a>
+    <a href="#escolas">Escolas</a>
+    <a href="#sustentabilidade">Sustentabilidade</a>
+    <a href="#participar">Participar</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-badges" aria-label="Objetivos de Desenvolvimento Sustentável">
+        <span class="badge">🌍 ODS 11 — Cidades Sustentáveis</span>
+        <span class="badge">🌱 ODS 13 — Ação Climática</span>
+      </div>
+      <h1 id="hero-h1">Tecnologia que une pessoas, gera conhecimento e cuida do planeta</h1>
+      <p class="lede">Plataforma de ensino on-line gratuita e acessível para moradores, idosos e estudantes de escolas públicas do Cabo de Santo Agostinho/PE.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="openModal('cadastro')">Quero participar</button>
+        <a class="btn btn-ghost" href="#solucao">Conhecer a plataforma</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 340">
+        <rect width="480" height="340" rx="18" fill="#0E7A73"/>
+        <path d="M0 250 Q120 210 240 250 T480 250 V340 H0Z" fill="#0B5E59" opacity=".7"/>
+        <!-- left houses -->
+        <rect x="38" y="195" width="44" height="55" rx="4" fill="#F6EFE2"/>
+        <polygon points="32,195 90,195 61,168" fill="#E07A5F"/>
+        <rect x="96" y="210" width="34" height="40" rx="4" fill="#F6EFE2"/>
+        <polygon points="91,210 138,210 114,188" fill="#E07A5F"/>
+        <!-- right houses -->
+        <rect x="358" y="185" width="52" height="65" rx="4" fill="#F6EFE2"/>
+        <polygon points="350,185 418,185 384,155" fill="#E07A5F"/>
+        <rect x="318" y="215" width="32" height="35" rx="4" fill="#F6EFE2"/>
+        <polygon points="312,215 358,215 335,194" fill="#E07A5F"/>
+        <!-- bridge -->
+        <path d="M148 238 C198 178,282 178,332 238" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <line x1="168" y1="240" x2="168" y2="265" stroke="#fff" stroke-width="5"/>
+        <line x1="240" y1="188" x2="240" y2="265" stroke="#fff" stroke-width="5"/>
+        <line x1="312" y1="240" x2="312" y2="265" stroke="#fff" stroke-width="5"/>
+        <!-- icons -->
+        <circle cx="170" cy="114" r="22" fill="#E07A5F"/>
+        <path d="M159 120 a16 16 0 0 1 22 0 M162 114 a11 11 0 0 1 16 0 M166 108 a6 6 0 0 1 8 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="170" cy="126" r="2" fill="#fff"/>
+        <circle cx="240" cy="95" r="22" fill="#fff"/>
+        <path d="M229 89 h22 v16 h-22z M229 89 l11 8 11-8" fill="none" stroke="#0B5E59" stroke-width="2.2"/>
+        <circle cx="312" cy="112" r="22" fill="#3F8F5B"/>
+        <path d="M312 128 C300 126 300 110 312 104 C324 110 324 126 312 128z" fill="#fff"/>
+        <circle cx="430" cy="54" r="24" fill="#F6C453"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE / PROBLEMA -->
+<section class="stats" id="sobre" aria-labelledby="h-sobre">
+  <div class="wrap">
+    <span class="eyebrow">O Projeto</span>
+    <h2 id="h-sobre" class="section-title">Conectando o Cabo de Santo Agostinho ao mundo digital</h2>
+    <p class="section-sub">Muitas famílias enfrentam barreiras de acesso à tecnologia e à informação. O "Tecnologia que Une" nasceu como Atividade Extensionista para reduzir essa distância, com conteúdo gratuito, acessível e voltado ao dia a dia da comunidade.</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <p>Gratuito e aberto para qualquer morador, sem cadastro pago ou assinatura.</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <p>Trilhas de aprendizagem: navegação segura, ferramentas digitais e sustentabilidade.</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2 ODS</div>
+        <p>Alinhado aos ODS 11 (Cidades Sustentáveis) e ODS 13 (Ação Climática) da ONU.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PÚBLICO-ALVO -->
+<section class="audience" id="publico" aria-labelledby="h-publico">
+  <div class="wrap">
+    <span class="eyebrow">Público-Alvo</span>
+    <h2 id="h-publico" class="section-title">Feito para quem mais precisa de uma porta de entrada</h2>
+    <p class="section-sub">A plataforma foi desenhada para três grupos da comunidade local, com linguagem simples, telas leves e navegação direta.</p>
+    <div class="card-grid">
+      <div class="pcard">
+        <div class="pcard-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Moradores de comunidades carentes</h3>
+        <p>Acesso a ferramentas digitais básicas: e-mail, internet segura, aplicativos do dia a dia e serviços públicos on-line.</p>
+      </div>
+      <div class="pcard">
+        <div class="pcard-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-2a8 8 0 0 1 16 0v2"/></svg>
+        </div>
+        <h3>Idosos e iniciantes digitais</h3>
+        <p>Conteúdo em passo a passo, textos grandes, vídeos curtos e linguagem acolhedora para ganhar confiança no celular.</p>
+      </div>
+      <div class="pcard">
+        <div class="pcard-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+        </div>
+        <h3>Escolas públicas locais</h3>
+        <p>Material de apoio para professores e estudantes sobre cidadania digital, meio ambiente e descarte responsável.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONALIDADES -->
+<section class="features" id="solucao" aria-labelledby="h-solucao">
+  <div class="wrap">
+    <span class="eyebrow">A Plataforma</span>
+    <h2 id="h-solucao" class="section-title">O que você encontra aqui</h2>
+    <p class="section-sub">Site responsivo e leve, projetado para funcionar bem em celulares simples e conexões mais lentas.</p>
+    <div class="feat-grid">
+      <div class="feat"><span class="feat-num">01</span><h3>Cadastro e login</h3><p>Tela simples com recuperação de senha por e-mail e perfis distintos para cada público.</p></div>
+      <div class="feat"><span class="feat-num">02</span><h3>Trilhas de aprendizagem</h3><p>Módulos curtos com vídeos, textos e exercícios práticos sobre inclusão digital e sustentabilidade.</p></div>
+      <div class="feat"><span class="feat-num">03</span><h3>Mapa de descarte</h3><p>Pontos de coleta de lixo eletrônico na região, com endereço, tipo de material e horário.</p></div>
+      <div class="feat"><span class="feat-num">04</span><h3>Painel de progresso</h3><p>Acompanhamento visual do avanço em cada trilha, por porcentagem concluída.</p></div>
+      <div class="feat"><span class="feat-num">05</span><h3>Acessibilidade integrada</h3><p>Alto contraste, fonte ampliada e navegação por teclado em todas as páginas.</p></div>
+      <div class="feat"><span class="feat-num">06</span><h3>Apoio às escolas</h3><p>Materiais gratuitos para professores usarem em sala de aula, complementando as trilhas. <a href="#escolas" style="color:var(--terra-d);font-weight:700;">Ver recursos →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- APOIO ÀS ESCOLAS -->
+<section class="escolas-section" id="escolas" aria-labelledby="h-escolas">
+  <div class="wrap">
+    <span class="eyebrow">Para Educadores</span>
+    <h2 id="h-escolas" class="section-title">Apoio às Escolas</h2>
+    <p class="section-sub">Materiais gratuitos, selecionados na internet, para professores usarem em sala de aula e complementar as trilhas desta plataforma. Todos os links levam a recursos 100% gratuitos e alinhados à BNCC.</p>
+
+    <!-- BLOCO 1: CIDADANIA E SEGURANÇA DIGITAL -->
+    <div class="escola-bloco">
+      <div class="escola-bloco-header">
+        <span class="escola-icone" aria-hidden="true">🔒</span>
+        <h3>Cidadania Digital e Segurança na Internet</h3>
+      </div>
+      <p class="escola-intro">Recursos para trabalhar com alunos os temas de segurança online, fake news, privacidade e uso responsável da tecnologia — temas que complementam a <strong>Trilha de Navegação Segura</strong> desta plataforma.</p>
+      <div class="escola-cards">
+        <div class="escola-card">
+          <div class="escola-card-topo">
+            <span class="escola-tag">Plano de Aula · BNCC</span>
+            <span class="escola-etapa">4º ao 9º ano</span>
+          </div>
+          <h4>Fake News: como trabalhar em sala de aula</h4>
+          <p>Plano completo da Nova Escola para ensinar alunos a identificar notícias falsas, analisar fontes e desenvolver pensamento crítico. Alinhado às habilidades de Língua Portuguesa da BNCC. Disponível para download em PDF.</p>
+          <div class="escola-fonte">📚 Nova Escola (novaescola.org.br) — gratuito</div>
+          <a class="escola-link" href="https://novaescola.org.br/planos-de-aula/fundamental/4ano/lingua-portuguesa/fake-news-como-trabalhar-em-sala-de-aula/2926" target="_blank" rel="noopener noreferrer">Acessar material →</a>
+        </div>
+        <div class="escola-card">
+          <div class="escola-card-topo">
+            <span class="escola-tag">Plano de Aula · BNCC</span>
+            <span class="escola-etapa">Ensino Fundamental</span>
+          </div>
+          <h4>Cidadania Digital — Plano de Aula completo</h4>
+          <p>Proposta pedagógica para trabalhar ética online, participação cidadã, desinformação, segurança cibernética e acessibilidade digital. Inclui atividades práticas e sugestões de debate em grupo.</p>
+          <div class="escola-fonte">📚 Teachy (teachy.com.br) — gratuito</div>
+          <a class="escola-link" href="https://www.teachy.com.br/pt-BR/planos-de-aula/conteudo/cidadania-digital" target="_blank" rel="noopener noreferrer">Acessar material →</a>
+        </div>
+        <div class="escola-card">
+          <div class="escola-card-topo">
+            <span class="escola-tag">Guia Didático · Pernambuco</span>
+            <span class="escola-etapa">Anos Finais EF</span>
+          </div>
+          <h4>Cultura Digital na Sala de Aula — Guia de Orientações</h4>
+          <p>Guia oficial da Secretaria de Educação de Pernambuco (SEDUC-PE) com estratégias e atividades que integram a cultura digital às práticas pedagógicas, conforme o Currículo de Pernambuco e a BNCC. Inclui tópicos sobre computação em nuvem e uso responsável do celular.</p>
+          <div class="escola-fonte">📚 SEDUC-PE / portal.educacao.pe.gov.br — gratuito</div>
+          <a class="escola-link" href="https://portal.educacao.pe.gov.br/wp-content/uploads/2025/02/Cultura-Digital-na-sala-de-aula-Guia-de-orientacoes-didatico-metodologico-para-o-Ensino-Fundamental-Anos-finais-3.pdf" target="_blank" rel="noopener noreferrer">Baixar guia PDF →</a>
+        </div>
+      </div>
+
+      <div class="escola-dica">
+        <strong>💡 Dica de uso em sala:</strong> Antes de trabalhar a Trilha de Navegação Segura com os alunos, o professor pode introduzir o tema de fake news com uma das atividades da Nova Escola, criando uma discussão inicial sobre o que é informação confiável na internet.
+      </div>
+    </div>
+
+    <!-- BLOCO 2: SUSTENTABILIDADE E LIXO ELETRÔNICO -->
+    <div class="escola-bloco">
+      <div class="escola-bloco-header">
+        <span class="escola-icone" aria-hidden="true">♻️</span>
+        <h3>Sustentabilidade, Resíduos e Lixo Eletrônico</h3>
+      </div>
+      <p class="escola-intro">Materiais para aprofundar os temas da <strong>Trilha de Sustentabilidade</strong> em sala de aula, trabalhando reciclagem, descarte responsável e impacto ambiental da tecnologia.</p>
+      <div class="escola-cards">
+        <div class="escola-card">
+          <div class="escola-card-topo">
+            <span class="escola-tag">Plano de Aula · BNCC</span>
+            <span class="escola-etapa">5º ano EF</span>
+          </div>
+          <h4>Resíduos Tecnológicos: do Luxo ao Lixo</h4>
+          <p>Plano da Nova Escola para identificar práticas sustentáveis no descarte de resíduos eletrônicos e discutir a necessidade de reduzir o consumo de eletrônicos. Disponível para download em PDF e PPT.</p>
+          <div class="escola-fonte">📚 Nova Escola (novaescola.org.br) — gratuito</div>
+          <a class="escola-link" href="https://novaescola.org.br/planos-de-aula/fundamental/5ano/ciencias/residuos-tecnologicos-do-luxo-ao-lixo/1993" target="_blank" rel="noopener noreferrer">Acessar material →</a>
+        </div>
+        <div class="escola-card">
+          <div class="escola-card-topo">
+            <span class="escola-tag">Plano de Aula · BNCC</span>
+            <span class="escola-etapa">5º ano EF</span>
+          </div>
+          <h4>Aprenda a Separar o Lixo — Entendendo cada Lixeira</h4>
+          <p>Proposta de 120 minutos para o 5º ano sobre separação correta de resíduos recicláveis, compostáveis e não recicláveis. Alinhada às habilidades EF05GE10 e EF05CI05 da BNCC. Estimula o pensamento crítico e soluções coletivas.</p>
+          <div class="escola-fonte">📚 Planejamentos de Aula / BNCC (planejamentosdeaula.com) — gratuito</div>
+          <a class="escola-link" href="https://planejamentosdeaula.com/aprenda-a-separar-lixo-plano-de-aula-para-sustentabilidade/" target="_blank" rel="noopener noreferrer">Acessar material →</a>
+        </div>
+        <div class="escola-card">
+          <div class="escola-card-topo">
+            <span class="escola-tag">Plano de Aula · BNCC</span>
+            <span class="escola-etapa">8º ano EF</span>
+          </div>
+          <h4>Sustentabilidade e Tecnologia — Conectando os temas</h4>
+          <p>Sequência didática para o Ensino Médio e Anos Finais do EF que relaciona tecnologia e sustentabilidade, mostrando como a inovação pode ser aliada da preservação ambiental. Inclui atividades em grupo e reflexões sobre consumo consciente.</p>
+          <div class="escola-fonte">📚 Teachy (teachy.com.br) — gratuito</div>
+          <a class="escola-link" href="https://www.teachy.com.br/planos-de-aula/ensino-medio/1ano/sustentabilidade/sustentabilidade_e_tecnologia" target="_blank" rel="noopener noreferrer">Acessar material →</a>
+        </div>
+      </div>
+
+      <div class="escola-dica">
+        <strong>💡 Dica de uso em sala:</strong> Após a Trilha de Sustentabilidade, proponha um projeto coletivo: os alunos mapeiam aparelhos eletrônicos quebrados em casa e buscam os pontos de coleta do Cabo de Santo Agostinho indicados no mapa desta plataforma. O aprendizado sai da tela e vai para a comunidade!
+      </div>
+    </div>
+
+    <!-- BLOCO 3: PLATAFORMAS PARA FORMAÇÃO DE PROFESSORES -->
+    <div class="escola-bloco">
+      <div class="escola-bloco-header">
+        <span class="escola-icone" aria-hidden="true">📖</span>
+        <h3>Formação de Professores — Plataformas e Cursos Gratuitos</h3>
+      </div>
+      <p class="escola-intro">Onde encontrar mais recursos, cursos e materiais para educadores que desejam aprofundar os temas de inclusão digital e sustentabilidade com suas turmas.</p>
+      <div class="escola-plataformas">
+        <div class="escola-plat-item">
+          <div class="escola-plat-logo" aria-hidden="true">📰</div>
+          <div>
+            <strong>Nova Escola — novaescola.org.br</strong>
+            <p>Maior portal de educação do Brasil. Oferece planos de aula gratuitos alinhados à BNCC em todas as disciplinas e etapas de ensino. Busque por "cidadania digital", "fake news", "reciclagem" e "sustentabilidade" para encontrar dezenas de materiais prontos.</p>
+          </div>
+        </div>
+        <div class="escola-plat-item">
+          <div class="escola-plat-logo" aria-hidden="true">🏫</div>
+          <div>
+            <strong>Escolas Conectadas — escolasconectadas.org.br</strong>
+            <p>Plataforma da Fundação Telefônica Vivo com cursos online gratuitos de formação para professores sobre tecnologia educacional, pensamento computacional e cultura digital. Emite certificados de conclusão.</p>
+          </div>
+        </div>
+        <div class="escola-plat-item">
+          <div class="escola-plat-logo" aria-hidden="true">🎯</div>
+          <div>
+            <strong>Teachy — teachy.com.br</strong>
+            <p>Plataforma com planos de aula gratuitos gerados com apoio de inteligência artificial e curados por especialistas. Cobre temas de cidadania digital, sustentabilidade e tecnologia para todas as etapas da educação básica.</p>
+          </div>
+        </div>
+        <div class="escola-plat-item">
+          <div class="escola-plat-logo" aria-hidden="true">📋</div>
+          <div>
+            <strong>Currículo de Pernambuco — SEDUC-PE</strong>
+            <p>A Secretaria de Educação de Pernambuco disponibiliza guias didáticos gratuitos, incluindo o Guia de Cultura Digital para os Anos Finais do EF, alinhado ao Currículo de Pernambuco e à BNCC. Acesse em: <a href="https://portal.educacao.pe.gov.br" target="_blank" rel="noopener noreferrer">portal.educacao.pe.gov.br</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="escola-aviso">
+      <span aria-hidden="true">ℹ️</span>
+      <p>Todos os materiais listados são de acesso gratuito e públicos na internet. Os links foram verificados em junho de 2026. Se encontrar algum link quebrado, entre em contato pelo formulário desta plataforma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRILHAS -->
+<section class="learn" id="aprender" aria-labelledby="h-aprender">
+  <div class="wrap">
+    <span class="eyebrow">Trilhas de Aprendizagem</span>
+    <h2 id="h-aprender" class="section-title">Aprenda no seu ritmo</h2>
+    <p class="section-sub">Três trilhas iniciais. Clique em cada aba para conhecer o conteúdo e acompanhar o progresso.</p>
+    <div class="tabs" role="tablist" aria-label="Trilhas disponíveis">
+      <button class="tab-btn" role="tab" id="tab1" aria-controls="panel1" aria-selected="true">🔒 Navegação Segura</button>
+      <button class="tab-btn" role="tab" id="tab2" aria-controls="panel2" aria-selected="false" tabindex="-1">📱 Ferramentas Digitais</button>
+      <button class="tab-btn" role="tab" id="tab3" aria-controls="panel3" aria-selected="false" tabindex="-1">♻️ Sustentabilidade</button>
+    </div>
+
+    <!-- PANEL 1 — NAVEGAÇÃO SEGURA -->
+    <div class="tab-panel" id="panel1" role="tabpanel" aria-labelledby="tab1" tabindex="0">
+      <div>
+        <h3>Navegação Segura na Internet</h3>
+        <ul>
+          <li>Como criar senhas seguras e proteger seus dados pessoais.</li>
+          <li>Identificando mensagens e links falsos (golpes digitais).</li>
+          <li>Configurando privacidade em redes sociais.</li>
+          <li>Usando WhatsApp e e-mail com segurança no dia a dia.</li>
+        </ul>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label" id="prog-label-1">4 aulas · 1h 30min</div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill-1" style="width:0%"></div></div>
+        <div class="prog-pct" id="prog-pct-1">Faça login para começar</div>
+      </div>
+
+      <!-- Bloqueado -->
+      <div class="auth-gate" id="gate1" style="grid-column:1/-1;margin-top:18px;">
+        <div class="lock-icon">🔐</div>
+        <p>Crie uma conta gratuita ou faça login para acessar todas as aulas, textos completos e acompanhar seu progresso.</p>
+        <button class="btn btn-primary" onclick="openModal('cadastro')">Criar conta grátis</button>
+      </div>
+
+      <!-- Aulas (visível após login) -->
+      <div id="aulas1" style="display:none;grid-column:1/-1;">
+        <div class="aulas-list">
+          <div class="aula-item" id="ai1-1" onclick="abrirAula('nav',0)">
+            <div class="aula-info"><div class="aula-num">Aula 1</div><div class="aula-titulo">O que é segurança digital e por que ela importa?</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai1-2" onclick="abrirAula('nav',1)">
+            <div class="aula-info"><div class="aula-num">Aula 2</div><div class="aula-titulo">Senhas fortes: como criar e nunca esquecer</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai1-3" onclick="abrirAula('nav',2)">
+            <div class="aula-info"><div class="aula-num">Aula 3</div><div class="aula-titulo">Golpes digitais: como reconhecer e se proteger</div><div class="aula-dur">⏱ 25 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai1-4" onclick="abrirAula('nav',3)">
+            <div class="aula-info"><div class="aula-num">Aula 4</div><div class="aula-titulo">Privacidade nas redes sociais e no WhatsApp</div><div class="aula-dur">⏱ 25 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2 — FERRAMENTAS DIGITAIS -->
+    <div class="tab-panel" id="panel2" role="tabpanel" aria-labelledby="tab2" hidden tabindex="0">
+      <div>
+        <h3>Ferramentas Digitais Essenciais</h3>
+        <ul>
+          <li>Primeiros passos com smartphones Android.</li>
+          <li>Aplicativos de bancos e serviços públicos (gov.br).</li>
+          <li>Videochamadas: como participar de uma consulta on-line.</li>
+          <li>Edição simples de documentos e fotos no celular.</li>
+        </ul>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label" id="prog-label-2">5 aulas · 1h 45min</div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill-2" style="width:0%"></div></div>
+        <div class="prog-pct" id="prog-pct-2">Faça login para começar</div>
+      </div>
+
+      <div class="auth-gate" id="gate2" style="grid-column:1/-1;margin-top:18px;">
+        <div class="lock-icon">🔐</div>
+        <p>Crie uma conta gratuita ou faça login para acessar todas as aulas, textos completos e acompanhar seu progresso.</p>
+        <button class="btn btn-primary" onclick="openModal('cadastro')">Criar conta grátis</button>
+      </div>
+
+      <div id="aulas2" style="display:none;grid-column:1/-1;">
+        <div class="aulas-list">
+          <div class="aula-item" id="ai2-1" onclick="abrirAula('fer',0)">
+            <div class="aula-info"><div class="aula-num">Aula 1</div><div class="aula-titulo">Conhecendo seu smartphone Android</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai2-2" onclick="abrirAula('fer',1)">
+            <div class="aula-info"><div class="aula-num">Aula 2</div><div class="aula-titulo">gov.br: acesse serviços públicos pelo celular</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai2-3" onclick="abrirAula('fer',2)">
+            <div class="aula-info"><div class="aula-num">Aula 3</div><div class="aula-titulo">Aplicativos de banco: segurança e praticidade</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai2-4" onclick="abrirAula('fer',3)">
+            <div class="aula-info"><div class="aula-num">Aula 4</div><div class="aula-titulo">Videochamadas: WhatsApp, Zoom e Google Meet</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai2-5" onclick="abrirAula('fer',4)">
+            <div class="aula-info"><div class="aula-num">Aula 5</div><div class="aula-titulo">Documentos e fotos: editar e compartilhar</div><div class="aula-dur">⏱ 25 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3 — SUSTENTABILIDADE -->
+    <div class="tab-panel" id="panel3" role="tabpanel" aria-labelledby="tab3" hidden tabindex="0">
+      <div>
+        <h3>Sustentabilidade e Lixo Eletrônico</h3>
+        <ul>
+          <li>Por que o lixo eletrônico é um problema ambiental.</li>
+          <li>Como prolongar a vida útil de celulares e computadores.</li>
+          <li>Onde descartar pilhas, baterias e equipamentos antigos.</li>
+          <li>Dicas de economia de energia em casa e na escola.</li>
+        </ul>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label" id="prog-label-3">4 aulas · 1h 20min</div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill-3" style="width:0%"></div></div>
+        <div class="prog-pct" id="prog-pct-3">Faça login para começar</div>
+      </div>
+
+      <div class="auth-gate" id="gate3" style="grid-column:1/-1;margin-top:18px;">
+        <div class="lock-icon">🔐</div>
+        <p>Crie uma conta gratuita ou faça login para acessar todas as aulas, textos completos e acompanhar seu progresso.</p>
+        <button class="btn btn-primary" onclick="openModal('cadastro')">Criar conta grátis</button>
+      </div>
+
+      <div id="aulas3" style="display:none;grid-column:1/-1;">
+        <div class="aulas-list">
+          <div class="aula-item" id="ai3-1" onclick="abrirAula('sus',0)">
+            <div class="aula-info"><div class="aula-num">Aula 1</div><div class="aula-titulo">Lixo eletrônico: o que é e por que é perigoso</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai3-2" onclick="abrirAula('sus',1)">
+            <div class="aula-info"><div class="aula-num">Aula 2</div><div class="aula-titulo">Os 5 Rs: Recusar, Reduzir, Reutilizar, Reciclar e Repensar</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai3-3" onclick="abrirAula('sus',2)">
+            <div class="aula-info"><div class="aula-num">Aula 3</div><div class="aula-titulo">Como prolongar a vida do seu celular e economizar</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+          <div class="aula-item" id="ai3-4" onclick="abrirAula('sus',3)">
+            <div class="aula-info"><div class="aula-num">Aula 4</div><div class="aula-titulo">Descarte correto e pontos de coleta no Cabo de Santo Agostinho</div><div class="aula-dur">⏱ 20 min de leitura</div></div>
+            <span class="aula-status">📖</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL AULA -->
+<div class="aula-overlay" id="aulaOverlay" role="dialog" aria-modal="true" aria-labelledby="aula-titulo-modal">
+  <div class="aula-modal">
+    <div class="aula-header">
+      <div>
+        <div style="font-size:13px;color:#a8cbc7;font-weight:700;text-transform:uppercase;margin-bottom:6px;" id="aula-trilha-label">Trilha</div>
+        <h2 id="aula-titulo-modal">Título da Aula</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <button class="aula-close" onclick="fecharAula()" aria-label="Fechar aula">✕</button>
+        <span class="badge-duracao" id="aula-duracao-label"></span>
+      </div>
+    </div>
+    <div class="aula-body" id="aula-conteudo"><!-- conteúdo dinâmico --></div>
+    <div class="aula-footer">
+      <button class="aula-nav-btn" id="btnAulaAnterior" onclick="navAula(-1)">← Aula anterior</button>
+      <span id="aula-num-label" style="font-size:14px;color:var(--muted);"></span>
+      <button class="aula-nav-btn concluir" id="btnConcluir" onclick="concluirAula()">✅ Marcar como concluída</button>
+      <button class="aula-nav-btn" id="btnAulaProxima" onclick="navAula(1)">Próxima aula →</button>
+    </div>
+  </div>
+</div>
+
+<!-- APOIO ÀS ESCOLAS -->
+<section class="features" id="escolas" aria-labelledby="h-escolas" style="background:var(--sand2);">
+  <div class="wrap">
+    <span class="eyebrow">Apoio às Escolas</span>
+    <h2 id="h-escolas" class="section-title">Materiais para professores</h2>
+    <p class="section-sub">Planos de aula, roteiros e recursos didáticos gratuitos — alinhados à BNCC — para complementar as trilhas em sala de aula.</p>
+
+    <!-- ABAS PROFESSOR -->
+    <div class="tabs" role="tablist" aria-label="Módulos para professores" style="margin-bottom:20px;">
+      <button class="tab-btn" role="tab" id="etab1" aria-controls="epanel1" aria-selected="true" style="background:rgba(11,94,89,.15);border-color:var(--teal);">📋 Módulo 1</button>
+      <button class="tab-btn" role="tab" id="etab2" aria-controls="epanel2" aria-selected="false" tabindex="-1" style="background:rgba(11,94,89,.15);border-color:var(--teal);">📋 Módulo 2</button>
+      <button class="tab-btn" role="tab" id="etab3" aria-controls="epanel3" aria-selected="false" tabindex="-1" style="background:rgba(11,94,89,.15);border-color:var(--teal);">📋 Módulo 3</button>
+    </div>
+
+    <!-- PANEL E1 -->
+    <div id="epanel1" role="tabpanel" aria-labelledby="etab1" tabindex="0" style="background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--terra-d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Módulo 1 · 🔒 Navegação Segura</div>
+          <h3 style="color:var(--teal-d);font-size:20px;">Cidadania Digital e Segurança na Internet</h3>
+          <p style="font-size:14px;color:var(--muted);margin-top:4px;">2 planos de aula · duração total estimada: 1h 40min em sala</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;">BNCC · EF06CI08</span>
+          <span style="background:#fff0ec;color:var(--terra-d);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;">Ens. Fundamental</span>
+        </div>
+      </div>
+
+      <div style="border-left:4px solid var(--teal);background:var(--teal-l);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:22px;font-size:15px;">
+        <strong>Objetivo geral:</strong> capacitar estudantes do Ensino Fundamental a reconhecer riscos digitais, proteger dados pessoais e exercer cidadania ativa e ética no ambiente online — conectando o conteúdo da plataforma <em>Tecnologia que Une</em> com a realidade cotidiana da comunidade.
+      </div>
+
+      <h4 style="color:var(--teal-d);font-size:17px;margin-bottom:10px;">📄 Plano de Aula 1 — O que é cidadania digital? <span style="font-weight:400;font-size:14px;color:var(--muted);">(50 min)</span></h4>
+      <p style="font-size:15px;color:var(--ink);margin-bottom:10px;"><strong>Habilidades BNCC trabalhadas:</strong> Cultura Digital — uso crítico, ético e responsável das tecnologias.</p>
+
+      <p style="font-size:15px;color:var(--ink);margin-bottom:12px;"><strong>Materiais necessários:</strong> quadro ou cartolina, canetas coloridas, fichas impressas (opcional), celular ou computador para busca rápida (se disponível).</p>
+
+      <div style="display:grid;gap:14px;">
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 0–10 min · Abertura: sondagem inicial</div>
+          <p style="font-size:15px;">Pergunte à turma: <em>"Quem aqui usa a internet todo dia? Para quê?"</em> Registre no quadro as respostas em dois grupos: uso pessoal (redes sociais, games, vídeos) e uso prático (banco, gov.br, pesquisa escolar). Mostre como as duas categorias são parte do nosso dia a dia e dependem de comportamentos seguros.</p>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 10–25 min · Desenvolvimento: os 8 pilares da cidadania digital</div>
+          <p style="font-size:15px;">Apresente os 8 pilares da cidadania digital (baseado no <em>Digital Citizenship Institute</em> adaptado ao contexto brasileiro):</p>
+          <ol style="padding-left:20px;font-size:15px;margin-top:8px;display:grid;gap:6px;">
+            <li><strong>Acesso digital:</strong> nem todos têm o mesmo acesso — discutir desigualdade digital.</li>
+            <li><strong>Comércio digital:</strong> como comprar e vender com segurança.</li>
+            <li><strong>Comunicação:</strong> respeito e responsabilidade nas mensagens.</li>
+            <li><strong>Letramento digital:</strong> saber avaliar se uma informação é verdadeira.</li>
+            <li><strong>Etiqueta digital:</strong> boas maneiras no ambiente virtual.</li>
+            <li><strong>Direito digital:</strong> privacidade, propriedade intelectual, LGPD.</li>
+            <li><strong>Saúde digital:</strong> equilíbrio entre o mundo digital e o físico.</li>
+            <li><strong>Segurança digital:</strong> proteger dados e dispositivos.</li>
+          </ol>
+          <p style="font-size:14px;color:var(--muted);margin-top:10px;">Para cada pilar, dê um exemplo local: <em>"Você já recebeu uma mensagem estranha no WhatsApp pedindo dados? Isso é o pilar de segurança sendo violado."</em></p>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 25–40 min · Atividade prática: roda de casos</div>
+          <p style="font-size:15px;">Divida a turma em 4 grupos. Cada grupo recebe um cartão com uma situação do cotidiano digital:</p>
+          <ul style="padding-left:20px;font-size:15px;margin-top:8px;display:grid;gap:6px;">
+            <li>Grupo 1: "Recebi uma mensagem dizendo que ganhei um celular. O que faço?"</li>
+            <li>Grupo 2: "Um colega publicou uma foto minha sem pedir. É errado?"</li>
+            <li>Grupo 3: "Vi uma notícia assustadora no WhatsApp. Como sei se é verdade?"</li>
+            <li>Grupo 4: "Minha senha é meu nome de nascimento. É seguro?"</li>
+          </ul>
+          <p style="font-size:15px;margin-top:10px;">Cada grupo discute por 5 minutos e apresenta sua conclusão. O professor media relacionando ao pilar correspondente.</p>
+        </div>
+        <div style="background:var(--green-l);border:1px solid var(--green);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:#1b4a2e;margin-bottom:6px;">🕐 40–50 min · Fechamento e conexão com a plataforma</div>
+          <p style="font-size:15px;">Apresente a trilha <em>Navegação Segura</em> da plataforma <em>Tecnologia que Une</em> e proponha como tarefa para casa: acessar a Aula 1 da trilha com um familiar (pai, mãe, avó) e discutir o conteúdo juntos. Na próxima aula, partilhem o que aprenderam em família.</p>
+        </div>
+      </div>
+
+      <h4 style="color:var(--teal-d);font-size:17px;margin:28px 0 10px;">📄 Plano de Aula 2 — Fake news e desinformação <span style="font-weight:400;font-size:14px;color:var(--muted);">(50 min)</span></h4>
+      <div style="display:grid;gap:14px;">
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 0–15 min · Como identificar notícias falsas</div>
+          <p style="font-size:15px;">Apresente o método <strong>SIFT</strong> (adaptado ao português) para checar informações:</p>
+          <ul style="padding-left:20px;font-size:15px;margin-top:8px;display:grid;gap:6px;">
+            <li><strong>S — Pare:</strong> antes de compartilhar, respire. A urgência é sinal de alerta.</li>
+            <li><strong>I — Investigue a fonte:</strong> quem publicou? Tem credibilidade?</li>
+            <li><strong>F — Busque cobertura melhor:</strong> outros veículos confirmam?</li>
+            <li><strong>T — Trace a origem:</strong> onde surgiu essa informação?</li>
+          </ul>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">Fontes de checagem gratuitas recomendadas: <strong>Agência Lupa</strong> (lupa.uol.com.br), <strong>Aos Fatos</strong> (aosfatos.org), <strong>G1 Fato ou Fake</strong>.</p>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 15–40 min · Atividade: laboratório de checagem</div>
+          <p style="font-size:15px;">Traga 3 manchetes impressas (2 falsas, 1 verdadeira — busque no Fato ou Fake do G1 previamente). Os alunos, em duplas, usam o método SIFT para classificar cada uma. Discussão coletiva ao final: o que enganou? O que revelou a falsidade?</p>
+        </div>
+        <div style="background:var(--green-l);border:1px solid var(--green);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:#1b4a2e;margin-bottom:6px;">🕐 40–50 min · Compromisso coletivo</div>
+          <p style="font-size:15px;">Cada aluno escreve em um papel: "Antes de compartilhar, vou…" e completa com um compromisso pessoal. Fixe os papéis num mural da sala chamado <em>"Parede do Compartilhamento Responsável"</em>.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--sand2);border-radius:12px;padding:16px;margin-top:22px;">
+        <div style="font-weight:700;color:var(--ink);margin-bottom:8px;">📚 Recursos gratuitos complementares</div>
+        <ul style="font-size:14px;display:grid;gap:6px;padding-left:18px;list-style:disc;">
+          <li>SaferNet Brasil — <em>Educando para boas escolhas online</em>: safernet.org.br/internet-segura</li>
+          <li>MEC/AVAMEC — Curso gratuito <em>Cidadania Digital</em> (48h, certificado): avamec.mec.gov.br</li>
+          <li>Escolas Conectadas — <em>Cidadania digital: uso consciente da internet</em>: escolasconectadas.org.br</li>
+          <li>Nova Escola — Planos de aula BNCC gratuitos: novaescola.org.br/planos-de-aula</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PANEL E2 -->
+    <div id="epanel2" role="tabpanel" aria-labelledby="etab2" tabindex="0" hidden style="background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--terra-d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Módulo 2 · 📱 Ferramentas Digitais</div>
+          <h3 style="color:var(--teal-d);font-size:20px;">Inclusão Digital na Prática Escolar</h3>
+          <p style="font-size:14px;color:var(--muted);margin-top:4px;">2 planos de aula · duração total estimada: 1h 40min em sala</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;">BNCC · Cultura Digital</span>
+          <span style="background:#fff0ec;color:var(--terra-d);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;">Ens. Fundamental II</span>
+        </div>
+      </div>
+
+      <div style="border-left:4px solid var(--terra);background:#fff0ec;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:22px;font-size:15px;">
+        <strong>Objetivo geral:</strong> capacitar estudantes a usar ferramentas digitais essenciais — celular, aplicativos de serviço público (gov.br) e comunicação — de forma autônoma, segura e crítica, promovendo a inclusão digital das famílias da comunidade.
+      </div>
+
+      <h4 style="color:var(--teal-d);font-size:17px;margin-bottom:10px;">📄 Plano de Aula 3 — O celular como ferramenta de cidadania <span style="font-weight:400;font-size:14px;color:var(--muted);">(50 min)</span></h4>
+      <div style="display:grid;gap:14px;">
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 0–15 min · Mapeamento da turma</div>
+          <p style="font-size:15px;">Sondagem: quantos têm smartphone? Quantos usam redes sociais? Quantos já usaram um aplicativo de banco ou serviço público? A ideia é criar um perfil real da turma e mostrar que o celular já é uma ferramenta presente, mas subutilizada para serviços que melhoram a vida.</p>
+          <p style="font-size:15px;margin-top:8px;">Mostre a diferença: celular como entretenimento ↔ celular como ferramenta de cidadania. Exemplos práticos: agendar consulta no SUS pelo smartphone, fazer Prova de Vida do INSS, emitir documentos no gov.br.</p>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 15–35 min · Demonstração guiada: gov.br na prática</div>
+          <p style="font-size:15px;">Se houver projetor ou celular disponível, demonstre ao vivo:</p>
+          <ol style="padding-left:20px;font-size:15px;margin-top:8px;display:grid;gap:6px;">
+            <li>Como criar uma conta gov.br (passo a passo).</li>
+            <li>Como consultar benefícios do INSS pelo app "Meu INSS".</li>
+            <li>Como agendar serviços públicos digitalmente.</li>
+          </ol>
+          <p style="font-size:15px;margin-top:10px;"><strong>Sem projetor?</strong> Distribua um roteiro impresso passo a passo (o professor pode copiar as instruções da Aula 2 da trilha Ferramentas Digitais desta plataforma) e peça que os alunos pratiquem em casa com um familiar.</p>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 35–50 min · Projeto: "Ensine um adulto"</div>
+          <p style="font-size:15px;">Cada aluno recebe a missão de ir para casa e ensinar um adulto da família (pai, mãe, avó, vizinho) a usar um serviço digital útil. Na próxima aula, relatam a experiência: o que ensinaram, qual foi a dificuldade, qual foi a reação. Esse modelo — aluno como multiplicador — é recomendado pelo MEC no Guia de Educação Digital e Midiática (2025).</p>
+        </div>
+      </div>
+
+      <h4 style="color:var(--teal-d);font-size:17px;margin:28px 0 10px;">📄 Plano de Aula 4 — Comunicação digital responsável <span style="font-weight:400;font-size:14px;color:var(--muted);">(50 min)</span></h4>
+      <div style="display:grid;gap:14px;">
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 0–20 min · Etiqueta digital e cyberbullying</div>
+          <p style="font-size:15px;">Abra a discussão com a pergunta: <em>"Você diria pessoalmente o que escreve online?"</em> Explore a diferença entre a comunicação digital e presencial. Apresente o conceito de <strong>cyberbullying</strong>: quando a internet é usada para intimidar, humilhar ou agredir.</p>
+          <ul style="padding-left:20px;font-size:15px;margin-top:8px;display:grid;gap:5px;">
+            <li>Cyberbullying difere do bullying presencial pela <strong>escala</strong> (alcança muito mais pessoas) e pela <strong>permanência</strong> (uma publicação pode existir para sempre).</li>
+            <li>O que fazer se for vítima: salvar provas (prints), bloquear, reportar à plataforma, contar a um adulto de confiança e, se necessário, registrar B.O.</li>
+            <li>O que fazer se testemunhar: não compartilhar o conteúdo, apoiar a vítima, reportar.</li>
+          </ul>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 20–40 min · Criação de cartaz digital</div>
+          <p style="font-size:15px;">Em grupos, os alunos criam um cartaz (físico ou digital, conforme recursos) com a mensagem <em>"Na internet, também somos responsáveis"</em>. O cartaz deve incluir: 1 dica de comunicação respeitosa, 1 alerta sobre cyberbullying e 1 orientação sobre o que fazer se algo errado acontecer.</p>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">Ferramenta gratuita para cartaz digital: Canva Educação (canva.com/education) — gratuito para professores.</p>
+        </div>
+        <div style="background:var(--green-l);border:1px solid var(--green);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:#1b4a2e;margin-bottom:6px;">🕐 40–50 min · Galeria e reflexão final</div>
+          <p style="font-size:15px;">Apresentação rápida dos cartazes. Cada grupo explica em 1 minuto. Encerre com: <em>"Toda vez que você age com cuidado e respeito na internet, você está fazendo a internet melhor para todo mundo."</em></p>
+        </div>
+      </div>
+
+      <div style="background:var(--sand2);border-radius:12px;padding:16px;margin-top:22px;">
+        <div style="font-weight:700;color:var(--ink);margin-bottom:8px;">📚 Recursos gratuitos complementares</div>
+        <ul style="font-size:14px;display:grid;gap:6px;padding-left:18px;list-style:disc;">
+          <li>MEC — Planos de aula uso consciente do celular (2025): mecred.mec.gov.br</li>
+          <li>Canva Educação — ferramentas gratuitas para professores: canva.com/education</li>
+          <li>SERPRO — Curso gratuito <em>Explorando recursos do celular</em> (foco em idosos e iniciantes): serpro.gov.br</li>
+          <li>MEC/AVAMEC — mais de 90 cursos gratuitos de educação digital: avamec.mec.gov.br</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PANEL E3 -->
+    <div id="epanel3" role="tabpanel" aria-labelledby="etab3" tabindex="0" hidden style="background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--terra-d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Módulo 3 · ♻️ Sustentabilidade</div>
+          <h3 style="color:var(--teal-d);font-size:20px;">Educação Ambiental e Lixo Eletrônico</h3>
+          <p style="font-size:14px;color:var(--muted);margin-top:4px;">2 planos de aula · duração total estimada: 1h 40min em sala</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="background:var(--green-l);color:#1b4a2e;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;">BNCC · EF08CI10</span>
+          <span style="background:#fff0ec;color:var(--terra-d);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;">8º Ano / EJA</span>
+        </div>
+      </div>
+
+      <div style="border-left:4px solid var(--green);background:var(--green-l);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:22px;font-size:15px;">
+        <strong>Objetivo geral:</strong> sensibilizar estudantes sobre o impacto ambiental do lixo eletrônico, promovendo mudanças de comportamento concretas e conectando o conteúdo à realidade local do Cabo de Santo Agostinho e ao Complexo Portuário de Suape.
+      </div>
+
+      <h4 style="color:var(--teal-d);font-size:17px;margin-bottom:10px;">📄 Plano de Aula 5 — Lixo eletrônico: da sala à comunidade <span style="font-weight:400;font-size:14px;color:var(--muted);">(50 min)</span></h4>
+      <div style="display:grid;gap:14px;">
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 0–10 min · Abertura impactante</div>
+          <p style="font-size:15px;">Faça a pergunta de abertura: <em>"Quantos celulares sua família já descartou na vida?"</em> Some os números da turma. Multiplique pelo número de famílias da escola. O resultado, mesmo estimado, costuma causar impacto. Explique que a maioria desses aparelhos foi ao lixo comum — e o que isso significa para o meio ambiente e para a água que bebemos.</p>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 10–30 min · Aula expositiva: cadeia do lixo eletrônico</div>
+          <p style="font-size:15px;">Apresente o ciclo do lixo eletrônico com exemplos concretos:</p>
+          <ol style="padding-left:20px;font-size:15px;margin-top:8px;display:grid;gap:6px;">
+            <li><strong>Fabricação:</strong> um celular usa mais de 60 elementos químicos diferentes, incluindo ouro, prata, cobalto e lítio — extraídos em condições muitas vezes insalubres.</li>
+            <li><strong>Uso:</strong> duração média de um smartphone no Brasil é de 2–3 anos (poderia ser 5–7 com cuidado).</li>
+            <li><strong>Descarte:</strong> menos de 3% dos celulares descartados no Brasil são reciclados corretamente (dados Abree, 2024).</li>
+            <li><strong>Impacto:</strong> metais pesados (chumbo, mercúrio, cádmio) contaminam solo e água por décadas.</li>
+            <li><strong>Solução:</strong> os 5 Rs + pontos de coleta certificados.</li>
+          </ol>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">Contexto local: com o Complexo de Suape a poucos quilômetros, a proximidade com o litoral e manguezais torna o descarte inadequado ainda mais crítico para a biodiversidade local.</p>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 30–50 min · Atividade: mapa comunitário de descarte</div>
+          <p style="font-size:15px;">Em grupos, os alunos produzem um <strong>mapa colaborativo</strong> dos pontos de descarte que conhecem no bairro (usando a seção de Sustentabilidade desta plataforma como referência). Cada grupo pesquisa um ponto diferente e registra: nome, endereço, tipo de material aceito e horário. O resultado pode virar um cartaz físico para o corredor da escola ou uma publicação nas redes sociais da escola.</p>
+        </div>
+      </div>
+
+      <h4 style="color:var(--teal-d);font-size:17px;margin:28px 0 10px;">📄 Plano de Aula 6 — Projeto Escola Sustentável <span style="font-weight:400;font-size:14px;color:var(--muted);">(50 min + tarefa extraclasse)</span></h4>
+      <div style="display:grid;gap:14px;">
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 0–15 min · Os 5 Rs na escola</div>
+          <p style="font-size:15px;">Revise os 5 Rs (Recusar, Reduzir, Reutilizar, Reciclar, Repensar) aplicados ao contexto escolar. Desafie a turma: <em>"Quais práticas já fazemos aqui? O que podemos melhorar?"</em></p>
+          <ul style="padding-left:20px;font-size:15px;margin-top:8px;display:grid;gap:5px;">
+            <li>A escola tem coletor de pilhas? Se não, por que não criar um?</li>
+            <li>Equipamentos eletrônicos da escola são descartados como? Quem decide?</li>
+            <li>Existe consumo consciente de energia nos laboratórios e salas?</li>
+          </ul>
+        </div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:var(--teal-d);margin-bottom:6px;">🕐 15–40 min · Planejamento de ação real</div>
+          <p style="font-size:15px;">Cada grupo escolhe <strong>uma ação concreta e viável</strong> para implementar na escola ou comunidade:</p>
+          <ul style="padding-left:20px;font-size:15px;margin-top:8px;display:grid;gap:6px;">
+            <li>🗑️ <strong>Coletor de pilhas:</strong> instalar uma caixa coletora na entrada da escola.</li>
+            <li>📢 <strong>Campanha de conscientização:</strong> cartazes, redes sociais, rádio escola.</li>
+            <li>📋 <strong>Inventário eletrônico:</strong> mapear quais equipamentos da escola estão obsoletos e poderiam ser doados ou descartados corretamente.</li>
+            <li>🌱 <strong>Economia de energia:</strong> proposta para desligar ar-condicionado/ventiladores quando a sala está vazia.</li>
+          </ul>
+          <p style="font-size:15px;margin-top:10px;">Cada grupo elabora um plano simples com: objetivo, o que fazer, quem faz, quando, com quais recursos.</p>
+        </div>
+        <div style="background:var(--green-l);border:1px solid var(--green);border-radius:12px;padding:16px;">
+          <div style="font-weight:700;color:#1b4a2e;margin-bottom:6px;">🕐 40–50 min · Apresentação e compromisso coletivo</div>
+          <p style="font-size:15px;">Apresentação rápida dos planos (2 min por grupo). A turma vota na ação mais viável para implementar primeiro. O professor formaliza o compromisso e sugere apresentar o projeto à direção da escola. Pequenas ações reais têm mais valor formativo do que grandes projetos teóricos.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--sand2);border-radius:12px;padding:16px;margin-top:22px;">
+        <div style="font-weight:700;color:var(--ink);margin-bottom:8px;">📚 Recursos gratuitos complementares</div>
+        <ul style="font-size:14px;display:grid;gap:6px;padding-left:18px;list-style:disc;">
+          <li>SENAI — Curso gratuito <em>Educação Ambiental</em> EAD (14h, certificado): ead.senai.br</li>
+          <li>IFMG — Curso gratuito <em>Gestão Ambiental e Sustentabilidade</em> (30h): +ifmg.edu.br</li>
+          <li>Instituto Claro — Planos de aula de sustentabilidade: institutoclaro.org.br/educacao</li>
+          <li>Nova Escola — Plano de aula Sustentabilidade 8º ano: novaescola.org.br/planos-de-aula</li>
+          <li>MEC RED — Recursos Educacionais Digitais sobre meio ambiente: mecred.mec.gov.br</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAPA / SUSTENTABILIDADE -->
+<section class="map-section" id="sustentabilidade" aria-labelledby="h-sustent">
+  <div class="wrap map-layout">
+    <div>
+      <span class="eyebrow">Sustentabilidade</span>
+      <h2 id="h-sustent" class="section-title">Pontos de descarte de lixo eletrônico</h2>
+      <p class="section-sub">Mapa colaborativo com locais para descarte responsável de celulares, pilhas, baterias e equipamentos no Cabo de Santo Agostinho/PE.</p>
+      <div class="point-list">
+        <div class="point-item">
+          <span class="dot dot-g"></span>
+          <span>
+            <strong>Ecoponto Centro</strong> — pilhas, baterias e pequenos eletrônicos. Seg.–sáb., 8h–17h.<br>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Prefeitura+Municipal+Cabo+de+Santo+Agostinho+PE&travelmode=driving" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:4px;margin-top:5px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Como chegar
+            </a>
+          </span>
+        </div>
+        <div class="point-item">
+          <span class="dot dot-b"></span>
+          <span>
+            <strong>E.M. Vista Alegre</strong> — celulares e cabos durante campanhas trimestrais.<br>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Escola+Municipal+Cabo+de+Santo+Agostinho+PE&travelmode=driving" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:4px;margin-top:5px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Como chegar
+            </a>
+          </span>
+        </div>
+        <div class="point-item">
+          <span class="dot dot-o"></span>
+          <span>
+            <strong>Assoc. Moradores Suape</strong> — ponto comunitário. Quartas-feiras.<br>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=-8.3523172,-34.9558106&travelmode=driving" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:var(--terra);display:inline-flex;align-items:center;gap:4px;margin-top:5px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Como chegar
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="map-art" style="display:flex;flex-direction:column;gap:12px;justify-content:center;">
+      <a href="https://www.google.com/maps/search/ecoponto+lixo+eletronico+cabo+de+santo+agostinho+PE/@-8.2866,-35.0326,13z" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--teal-d);text-decoration:none;background:var(--teal-l);border-radius:var(--r-sm);padding:14px 20px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ver pontos de descarte no Google Maps
+      </a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=-8.286641,-35.032637&travelmode=driving" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--terra-d);text-decoration:none;background:#fff0ec;border-radius:var(--r-sm);padding:14px 20px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12l9-9 9 9M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>
+        Traçar rota até o Cabo de Santo Agostinho
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ACESSIBILIDADE -->
+<section class="a11y-section" id="acessibilidade" aria-labelledby="h-a11y">
+  <div class="wrap">
+    <span class="eyebrow">Acessibilidade</span>
+    <h2 id="h-a11y" class="section-title">7 Princípios do Desenho Universal aplicados</h2>
+    <p class="section-sub">Cada escolha de design reduz barreiras, independentemente da idade ou da experiência digital do visitante.</p>
+    <div class="check-grid">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><p><strong>Alto contraste e fonte ampliável</strong> — disponíveis no topo, sem precisar criar conta ou alterar configurações do dispositivo.</p></div>
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><p><strong>Navegação por teclado</strong> — todos os links, botões e abas funcionam sem mouse, com foco visível em todos os elementos.</p></div>
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><p><strong>Linguagem simples</strong> — frases curtas, exemplos do dia a dia e vocabulário acessível para leitores de todos os níveis.</p></div>
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><p><strong>Layout responsivo</strong> — funciona em celulares simples, tablets e computadores, mesmo com conexão mais lenta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTICIPAR -->
+<section class="signup" id="participar" aria-labelledby="h-participar">
+  <div class="wrap">
+    <span class="eyebrow">Participar</span>
+    <h2 id="h-participar" class="section-title">Quero começar a aprender</h2>
+    <p class="section-sub">Preencha o formulário abaixo para receber acesso e ser avisado sobre as próximas oficinas presenciais no Cabo de Santo Agostinho/PE.</p>
+    <div class="form-card">
+      <form id="signupForm" novalidate>
+        <div class="form-row">
+          <label for="s-nome">Nome completo</label>
+          <input type="text" id="s-nome" name="nome" required autocomplete="name" placeholder="Seu nome completo">
+        </div>
+        <div class="form-row">
+          <label for="s-email">E-mail</label>
+          <input type="email" id="s-email" name="email" required autocomplete="email" placeholder="seu@email.com">
+          <span class="hint">Usado apenas para enviar seu acesso e avisos de oficinas.</span>
+        </div>
+        <div class="form-row">
+          <label for="s-bairro">Bairro / Comunidade</label>
+          <input type="text" id="s-bairro" name="bairro" placeholder="Ex.: Suape, Charneca, Ponte dos Carvalhos…">
+        </div>
+        <fieldset>
+          <legend>Você se identifica com qual grupo?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="perfil" value="morador" checked> Morador da comunidade</label>
+            <label><input type="radio" name="perfil" value="idoso"> Idoso / iniciante digital</label>
+            <label><input type="radio" name="perfil" value="escola"> Professor(a) ou estudante</label>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn btn-primary" style="width:100%;text-align:center;">Quero acesso à plataforma</button>
+        <div class="form-success" id="signupSuccess" role="status" aria-live="polite">
+          ✅ Obrigada! Em breve você receberá um e-mail com o link de acesso e as datas das próximas oficinas.
+        </div>
+      </form>
+    </div>
+    <p style="text-align:center;margin-top:18px;font-size:15px;color:var(--muted);">
+      Já possui cadastro? <button class="btn btn-ghost" style="display:inline;padding:6px 14px;font-size:15px;" onclick="openModal('login')">Entrar</button>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Tecnologia que Une</h4>
+        <p>Projeto de extensão universitária — Atividade Extensionista II: Tecnologia Aplicada à Inclusão Digital.<br>Centro Universitário Internacional UNINTER.<br>Aplicado em Cabo de Santo Agostinho/PE.</p>
+        <p style="margin-top:10px;"><a href="https://github.com/mirtesfernanda/Tecnologia_que_Une_Inclusao_Digital_Sustentavel_sem_Fronteiras.git" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.744 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          Código-fonte no GitHub
+        </a></p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">O Projeto</a></li>
+          <li><a href="#publico">Público-Alvo</a></li>
+          <li><a href="#solucao">A Plataforma</a></li>
+          <li><a href="#aprender">Trilhas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Mais</h4>
+        <ul>
+          <li><a href="#acessibilidade">Acessibilidade</a></li>
+          <li><a href="#sustentabilidade">Mapa de Descarte</a></li>
+          <li><a href="#participar">Cadastrar-se</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tecnologia que Une — Cabo de Santo Agostinho/PE</span>
+      <span>ODS 11 e ODS 13 — Objetivos de Desenvolvimento Sustentável da ONU</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL LOGIN/CADASTRO -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+    <h2 id="modal-title">Acesso à Plataforma</h2>
+    <div class="modal-tabs" role="tablist">
+      <button class="modal-tab active" id="mt1" role="tab" aria-selected="true" aria-controls="mp1" onclick="switchModalTab('login')">Entrar</button>
+      <button class="modal-tab" id="mt2" role="tab" aria-selected="false" aria-controls="mp2" onclick="switchModalTab('cadastro')">Criar conta</button>
+    </div>
+    <!-- LOGIN -->
+    <div class="modal-panel active" id="mp1" role="tabpanel" aria-labelledby="mt1">
+      <form id="loginForm" novalidate>
+        <div class="form-row">
+          <label for="l-email">E-mail</label>
+          <input type="email" id="l-email" required autocomplete="email" placeholder="seu@email.com">
+        </div>
+        <div class="form-row">
+          <label for="l-senha">Senha</label>
+          <input type="password" id="l-senha" required autocomplete="current-password" placeholder="Sua senha">
+        </div>
+        <p style="margin-bottom:14px;font-size:14px;"><a href="#" onclick="showForgot();return false;">Esqueceu a senha?</a></p>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <div id="loginMsg" class="form-success" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <!-- CADASTRO MODAL -->
+    <div class="modal-panel" id="mp2" role="tabpanel" aria-labelledby="mt2">
+      <form id="cadastroForm" novalidate>
+        <div class="form-row">
+          <label for="c-nome">Nome completo</label>
+          <input type="text" id="c-nome" required autocomplete="name" placeholder="Seu nome completo">
+        </div>
+        <div class="form-row">
+          <label for="c-email">E-mail</label>
+          <input type="email" id="c-email" required autocomplete="email" placeholder="seu@email.com">
+        </div>
+        <div class="form-row">
+          <label for="c-senha">Criar senha</label>
+          <input type="password" id="c-senha" required autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+        </div>
+        <div class="form-row">
+          <label for="c-perfil">Você é:</label>
+          <select id="c-perfil" required>
+            <option value="">Selecione…</option>
+            <option value="morador">Morador da comunidade</option>
+            <option value="idoso">Idoso / iniciante digital</option>
+            <option value="escola">Professor(a) ou estudante</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Criar conta gratuita</button>
+        <div id="cadastroMsg" class="form-success" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <!-- RECUPERAR SENHA -->
+    <div class="modal-panel" id="mp3" role="tabpanel">
+      <p style="margin-bottom:16px;font-size:15px;color:var(--muted);">Informe seu e-mail e enviaremos um link para redefinir sua senha.</p>
+      <form id="forgotForm" novalidate>
+        <div class="form-row">
+          <label for="f-email">E-mail cadastrado</label>
+          <input type="email" id="f-email" required placeholder="seu@email.com">
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar link de recuperação</button>
+        <div id="forgotMsg" class="form-success" role="status" aria-live="polite"></div>
+      </form>
+      <p style="margin-top:14px;font-size:14px;"><a href="#" onclick="switchModalTab('login');return false;">← Voltar para login</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── A11Y BUTTONS ─────────────────────────────
+document.getElementById('btnFont').addEventListener('click',function(){
+  const on = document.body.classList.toggle('large-text');
+  this.setAttribute('aria-pressed',on);
+});
+document.getElementById('btnContrast').addEventListener('click',function(){
+  const on = document.body.classList.toggle('high-contrast');
+  this.setAttribute('aria-pressed',on);
+});
+
+// ── HAMBURGER ────────────────────────────────
+const ham = document.querySelector('.hamburger');
+const mobileNav = document.getElementById('mobileNav');
+ham.addEventListener('click',function(){
+  const open = mobileNav.classList.toggle('open');
+  ham.setAttribute('aria-expanded', open);
+});
+mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  mobileNav.classList.remove('open');
+  ham.setAttribute('aria-expanded','false');
+}));
+
+// ── TABS (TRILHAS) ────────────────────────────
+const tabs = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
+const panels = {tab1:'panel1',tab2:'panel2',tab3:'panel3'};
+function selectTab(tab){
+  tabs.forEach(t=>{
+    const sel = t===tab;
+    t.setAttribute('aria-selected',sel);
+    t.tabIndex = sel?0:-1;
+    const panelEl = document.getElementById(panels[t.id]);
+    if(panelEl) panelEl.hidden = !sel;
+  });
+}
+tabs.forEach(tab=>{
+  tab.addEventListener('click',()=>selectTab(tab));
+  tab.addEventListener('keydown',e=>{
+    const i=tabs.indexOf(tab);
+    if(e.key==='ArrowRight'){ const n=tabs[(i+1)%tabs.length]; selectTab(n); n.focus(); }
+    if(e.key==='ArrowLeft'){ const n=tabs[(i-1+tabs.length)%tabs.length]; selectTab(n); n.focus(); }
+  });
+});
+
+// ── SIGNUP FORM ───────────────────────────────
+document.getElementById('signupForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){ this.reportValidity(); return; }
+  document.getElementById('signupSuccess').classList.add('show');
+  this.reset();
+  document.getElementById('signupSuccess').focus();
+});
+
+// ══════════════════════════════════════════════
+// ── AUTH STATE ────────────────────────────────
+// ══════════════════════════════════════════════
+let usuarioLogado = null;
+let progressoAulas = {}; // ex: { 'nav-0': true, 'fer-2': true }
+let trilhaAtual = null;
+let aulaAtualIdx = 0;
+
+function entrarConta(nome){
+  usuarioLogado = nome;
+  // inicializa progresso
+  progressoAulas = JSON.parse(sessionStorage.getItem('prog_'+nome)||'{}');
+  // mostra badge no header
+  const badge = document.getElementById('userBadge');
+  badge.classList.add('show');
+  document.getElementById('userNomeNav').textContent = nome.split(' ')[0];
+  document.getElementById('userAvatar').textContent = nome[0].toUpperCase();
+  // desbloqueia trilhas
+  desbloquearTrilhas();
+  atualizarTodosProgressos();
+}
+
+function sairConta(){
+  if(usuarioLogado) sessionStorage.setItem('prog_'+usuarioLogado, JSON.stringify(progressoAulas));
+  usuarioLogado = null;
+  progressoAulas = {};
+  document.getElementById('userBadge').classList.remove('show');
+  bloquearTrilhas();
+}
+
+function desbloquearTrilhas(){
+  ['gate1','gate2','gate3'].forEach(id=>{ document.getElementById(id).style.display='none'; });
+  ['aulas1','aulas2','aulas3'].forEach(id=>{ document.getElementById(id).style.display='block'; });
+}
+
+function bloquearTrilhas(){
+  ['gate1','gate2','gate3'].forEach(id=>{ document.getElementById(id).style.display=''; });
+  ['aulas1','aulas2','aulas3'].forEach(id=>{ document.getElementById(id).style.display='none'; });
+  // reset barras
+  [1,2,3].forEach(n=>{
+    document.getElementById('prog-fill-'+n).style.width='0%';
+    document.getElementById('prog-pct-'+n).textContent='Faça login para começar';
+  });
+}
+
+// ── MODAL ─────────────────────────────────────
+const overlay = document.getElementById('modalOverlay');
+function openModal(tab){
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  switchModalTab(tab||'login');
+  overlay.querySelector('.modal-close').focus();
+}
+function closeModal(){
+  overlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+overlay.addEventListener('click',e=>{ if(e.target===overlay) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); fecharAula(); } });
+
+function switchModalTab(which){
+  const allTabs = overlay.querySelectorAll('.modal-tab');
+  const allPanels = overlay.querySelectorAll('.modal-panel');
+  allTabs.forEach(t=>t.classList.remove('active'));
+  allPanels.forEach(p=>p.classList.remove('active'));
+  if(which==='login'){ document.getElementById('mt1').classList.add('active'); document.getElementById('mp1').classList.add('active'); document.getElementById('modal-title').textContent='Entrar na Plataforma'; }
+  else if(which==='cadastro'){ document.getElementById('mt2').classList.add('active'); document.getElementById('mp2').classList.add('active'); document.getElementById('modal-title').textContent='Criar Conta Gratuita'; }
+  else if(which==='forgot'){ document.getElementById('mp3').classList.add('active'); document.getElementById('modal-title').textContent='Recuperar Senha'; }
+}
+function showForgot(){ switchModalTab('forgot'); }
+
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){ this.reportValidity(); return; }
+  const nome = document.getElementById('l-email').value.split('@')[0];
+  const msg = document.getElementById('loginMsg');
+  msg.textContent='✅ Login realizado! Bem-vindo(a) de volta, '+nome+'!';
+  msg.classList.add('show');
+  setTimeout(()=>{ closeModal(); entrarConta(nome); this.reset(); msg.classList.remove('show'); }, 1800);
+});
+
+document.getElementById('cadastroForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){ this.reportValidity(); return; }
+  const nome = document.getElementById('c-nome').value;
+  const msg = document.getElementById('cadastroMsg');
+  msg.textContent='✅ Conta criada com sucesso! Bem-vindo(a), '+nome+'!';
+  msg.classList.add('show');
+  setTimeout(()=>{ closeModal(); entrarConta(nome); this.reset(); msg.classList.remove('show'); }, 1800);
+});
+
+document.getElementById('forgotForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){ this.reportValidity(); return; }
+  const msg = document.getElementById('forgotMsg');
+  msg.textContent='✅ Link enviado! Verifique sua caixa de entrada.';
+  msg.classList.add('show');
+  this.reset();
+});
+
+// ══════════════════════════════════════════════
+// ── CONTEÚDO DAS AULAS ────────────────────────
+// ══════════════════════════════════════════════
+const aulasData = {
+  nav: [
+    {
+      titulo:'O que é segurança digital e por que ela importa?',
+      duracao:'⏱ 20 min',
+      trilha:'🔒 Navegação Segura',
+      conteudo:`
+        <h3>O que é segurança digital?</h3>
+        <p>Segurança digital significa proteger suas informações pessoais, seus dados bancários e sua privacidade quando você usa a internet, o celular ou qualquer dispositivo eletrônico. Assim como trancamos a porta de casa para proteger o que é nosso, precisamos "trancar" nossas contas e arquivos digitais.</p>
+        <div class="destaque">💡 Dado importante: Em 2025, o Brasil foi o país com mais ataques de phishing (mensagens falsas para roubar dados) na América Latina, segundo a empresa de segurança Kaspersky. Isso significa que qualquer pessoa que use a internet aqui pode ser alvo.</div>
+        <h3>Por que isso afeta você?</h3>
+        <p>Você talvez pense: "Sou uma pessoa simples, o que eu tenho de valor para ser roubado?" A resposta é: muito mais do que imagina.</p>
+        <ul>
+          <li><strong>Seus dados do CPF e RG</strong> podem ser usados para fazer empréstimos no seu nome.</li>
+          <li><strong>Seu número de celular e e-mail</strong> podem ser usados para aplicar golpes nos seus contatos.</li>
+          <li><strong>Suas fotos e mensagens</strong> são privadas e merecem ser protegidas.</li>
+          <li><strong>Seu acesso ao banco ou ao gov.br</strong> pode ser roubado para fazer movimentações financeiras.</li>
+        </ul>
+        <h3>Como as pessoas perdem dados?</h3>
+        <p>As três formas mais comuns de invasão digital no Brasil são:</p>
+        <ul>
+          <li><strong>Phishing:</strong> mensagens falsas por WhatsApp, SMS ou e-mail, fingindo ser banco, Correios, Receita Federal ou outras instituições.</li>
+          <li><strong>Senhas fracas:</strong> usar datas de nascimento, "123456" ou o próprio nome como senha.</li>
+          <li><strong>Wi-Fi público inseguro:</strong> conectar em redes abertas de shoppings, praças ou lan houses sem proteção.</li>
+        </ul>
+        <div class="alerta">⚠️ Atenção: Em 2026, o número de golpes usando inteligência artificial (IA) cresceu mais de 1.200% no Brasil. Os criminosos agora criam mensagens personalizadas com seu nome, cidade e banco para enganar com mais facilidade.</div>
+        <h3>O que você vai aprender nesta trilha?</h3>
+        <p>Ao longo das 4 aulas desta trilha, você vai aprender de forma prática e simples como se proteger no dia a dia digital. Não é preciso ser especialista em tecnologia — basta seguir alguns hábitos simples que farão uma enorme diferença na sua segurança.</p>
+        <div class="quiz">
+          <h4>🧠 Reflita antes de continuar:</h4>
+          <p>Você já recebeu alguma mensagem suspeita no WhatsApp pedindo que você clique em um link? Se sim, você está entre a maioria dos brasileiros. Na próxima aula, você vai aprender a reconhecer esses golpes.</p>
+        </div>
+        <div class="fonte">Fonte: Kaspersky, IFSULDEMINAS (Curso Fundamentos de Segurança na Internet 2026), GCFGlobal — Segurança na Internet (edu.gcfglobal.org/pt/seguranca-na-internet)</div>
+      `
+    },
+    {
+      titulo:'Senhas fortes: como criar e nunca esquecer',
+      duracao:'⏱ 20 min',
+      trilha:'🔒 Navegação Segura',
+      conteudo:`
+        <h3>Por que sua senha importa tanto?</h3>
+        <p>A senha é a "chave da porta" das suas contas na internet. Uma senha fraca é como usar um palito de madeira como cadeado: qualquer pessoa consegue abrir. Uma senha forte é como um cadeado reforçado com segredo — quase impossível de quebrar.</p>
+        <div class="alerta">⚠️ As senhas mais usadas no Brasil em 2024 foram: "123456", "senha", "brasil", data de nascimento e nome do time de futebol. Evite todas essas!</div>
+        <h3>O que faz uma senha ser forte?</h3>
+        <ul>
+          <li><strong>Comprimento:</strong> use pelo menos 12 caracteres. Quanto mais longa, mais difícil de descobrir.</li>
+          <li><strong>Variedade:</strong> misture letras maiúsculas, minúsculas, números e símbolos (!, @, #, $).</li>
+          <li><strong>Não use informações pessoais:</strong> nada de CPF, data de nascimento, nome de filhos ou pets.</li>
+          <li><strong>Unique (única):</strong> use uma senha diferente para cada conta importante.</li>
+        </ul>
+        <h3>O método da frase-senha (o mais fácil de lembrar)</h3>
+        <p>Em vez de tentar inventar combinações complicadas, crie uma frase que só você conhece e transforme em senha:</p>
+        <div class="destaque">
+          <strong>Exemplo:</strong><br>
+          Frase: "Minha vó faz o melhor cuscuz do mundo!"<br>
+          Senha: <code>MinhaV0FazOMelhorCuscuz!</code><br><br>
+          Mistura maiúsculas + minúsculas + número (0 no lugar do "o") + símbolo (!).<br>
+          É fácil de lembrar para você e quase impossível para um computador descobrir.
+        </div>
+        <h3>Uma senha para cada coisa importante</h3>
+        <p>Imagine que você usa a mesma chave para casa, carro e trabalho. Se perder essa chave, perde acesso a tudo. Com senhas é igual: se alguém descobrir uma senha que você usa em tudo, invade todas as suas contas.</p>
+        <p>Regra prática: use senhas <strong>diferentes e fortes</strong> para pelo menos estas 3 contas:</p>
+        <ul>
+          <li>E-mail principal (é por ele que se recupera tudo)</li>
+          <li>Banco/aplicativo financeiro</li>
+          <li>gov.br (acesso a serviços públicos)</li>
+        </ul>
+        <h3>O que fazer com tantas senhas? Use um caderninho!</h3>
+        <p>Sim, pode parecer antiquado, mas para quem está começando, um caderninho físico guardado em casa é uma solução segura e eficiente. Escreva uma dica da senha, não a senha completa. Exemplo: "Minha frase da vó com símbolo".</p>
+        <h3>Ativação em dois passos (verificação em duas etapas)</h3>
+        <p>Muitos aplicativos — como WhatsApp, Gmail e bancos — oferecem uma camada extra de segurança: além da senha, pedem um código enviado por SMS ou gerado por um aplicativo especial. Ative sempre que possível. É como ter uma segunda fechadura na porta.</p>
+        <div class="quiz">
+          <h4>🧠 Pratique agora:</h4>
+          <p>Pense em uma frase pessoal que só você conhece. Pode ser um ditado da sua avó, uma memória de infância ou uma frase favorita. Transforme em senha seguindo o método acima e guarde em lugar seguro.</p>
+        </div>
+        <div class="fonte">Fonte: GCFGlobal — Senhas e Segurança (edu.gcfglobal.org), SENAI Educação Ambiental e Digital, curso gratuito IFSULDEMINAS 2026.</div>
+      `
+    },
+    {
+      titulo:'Golpes digitais: como reconhecer e se proteger',
+      duracao:'⏱ 25 min',
+      trilha:'🔒 Navegação Segura',
+      conteudo:`
+        <h3>O que é um golpe digital?</h3>
+        <p>Golpe digital é qualquer tentativa de enganar uma pessoa pela internet, WhatsApp, SMS ou e-mail para roubar dinheiro ou dados pessoais. No Brasil, esses golpes cresceram muito nos últimos anos e estão cada vez mais sofisticados.</p>
+        <h3>Os golpes mais comuns no Brasil em 2025–2026</h3>
+        <ul>
+          <li><strong>Golpe do Pix:</strong> alguém manda mensagem se passando por familiar pedindo transferência urgente. "Mãe, troquei de número, me transfere R$200?"</li>
+          <li><strong>Golpe da falsa central bancária:</strong> ligam fingindo ser do banco dizendo que sua conta foi invadida e pedem senha ou código.</li>
+          <li><strong>Phishing (link falso):</strong> mensagem com link para "rastrear encomenda", "ganhar prêmio" ou "regularizar CPF" que instala vírus ou rouba dados.</li>
+          <li><strong>Golpe do WhatsApp clonado:</strong> pedem o código de verificação do WhatsApp por SMS e assumem o controle da sua conta.</li>
+          <li><strong>Falso emprego:</strong> oferta de trabalho por WhatsApp pedindo seus dados ou um depósito inicial.</li>
+        </ul>
+        <div class="alerta">⚠️ Regra de ouro: BANCO NUNCA PEDE SENHA. Se alguém ligar dizendo ser do banco e pedir sua senha, código ou para instalar um aplicativo, desligue e ligue direto no número oficial do banco (impresso no cartão).</div>
+        <h3>Como identificar uma mensagem falsa</h3>
+        <p>Fique alerta a esses sinais de alerta:</p>
+        <ul>
+          <li>🚨 <strong>Urgência exagerada:</strong> "responda agora", "sua conta será bloqueada hoje", "últimas horas".</li>
+          <li>🚨 <strong>Prêmios sem participação:</strong> você "ganhou" algo em um sorteio que não participou.</li>
+          <li>🚨 <strong>Links estranhos:</strong> o endereço do link é diferente do site oficial (ex: "bradesc0.com.br" em vez de "bradesco.com.br").</li>
+          <li>🚨 <strong>Erros de português</strong> ou texto muito genérico ("Prezado cliente").</li>
+          <li>🚨 <strong>Pedido de código recebido por SMS:</strong> nunca compartilhe esse código com ninguém — nem com "o banco".</li>
+        </ul>
+        <h3>O que fazer se receber uma mensagem suspeita</h3>
+        <ul>
+          <li>✅ Não clique em nenhum link.</li>
+          <li>✅ Não responda nem envie dados.</li>
+          <li>✅ Confirme com a pessoa ou empresa por outro canal (ligue no número que você conhece).</li>
+          <li>✅ Se for no WhatsApp, bloqueie e denuncie o número.</li>
+          <li>✅ Se já caiu no golpe, entre em contato imediatamente com o banco e registre um Boletim de Ocorrência (B.O.) online em delegacia.pe.gov.br.</li>
+        </ul>
+        <div class="destaque">💡 Quando em dúvida, não clique. Vale mais perder um "prêmio" falso do que perder dinheiro real.</div>
+        <div class="quiz">
+          <h4>🧠 Teste seu conhecimento:</h4>
+          <p>Você recebe esta mensagem no WhatsApp de um número desconhecido: <em>"Oi! Sou da Caixa Econômica. Sua conta foi bloqueada por suspeita de fraude. Clique aqui para desbloquear: caixa-segura.net/desbloquear"</em>. O que você deve fazer? Lembre-se das dicas acima antes de responder!</p>
+        </div>
+        <div class="fonte">Fonte: Procon Nacional, Polícia Federal, GCFGlobal — Fraudes e Spam no E-mail, IFSULDEMINAS Segurança na Internet 2026.</div>
+      `
+    },
+    {
+      titulo:'Privacidade nas redes sociais e no WhatsApp',
+      duracao:'⏱ 25 min',
+      trilha:'🔒 Navegação Segura',
+      conteudo:`
+        <h3>Por que configurar sua privacidade?</h3>
+        <p>Quando você usa redes sociais como Facebook, Instagram ou WhatsApp, você compartilha informações sobre sua vida. Se não configurar corretamente, estranhos podem ver onde você mora, com quem convive, quando está fora de casa — informações que podem ser usadas de forma errada.</p>
+        <h3>Configurações de privacidade no WhatsApp</h3>
+        <p>Abra o WhatsApp e siga este caminho: <strong>Menu (⋮) → Configurações → Privacidade</strong></p>
+        <ul>
+          <li><strong>Foto do perfil:</strong> mude de "Todos" para "Meus contatos".</li>
+          <li><strong>Recado (bio):</strong> mude para "Meus contatos".</li>
+          <li><strong>Visto por último:</strong> mude para "Meus contatos" ou "Ninguém".</li>
+          <li><strong>Status:</strong> mude para "Meus contatos".</li>
+          <li><strong>Leitura (confirmação de leitura):</strong> você pode desativar — ninguém verá que você leu a mensagem.</li>
+          <li><strong>Verificação em duas etapas:</strong> Configurações → Conta → Confirmação em duas etapas. Ative e crie um PIN de 6 dígitos. Essencial!</li>
+        </ul>
+        <h3>Configurações de privacidade no Facebook</h3>
+        <p>Acesse: <strong>Menu → Configurações e privacidade → Configurações → Privacidade</strong></p>
+        <ul>
+          <li><strong>Quem pode ver suas postagens futuras?</strong> → Altere para "Amigos".</li>
+          <li><strong>Quem pode encontrar você pelo número de telefone/e-mail?</strong> → "Amigos de amigos" ou "Somente eu".</li>
+          <li><strong>Quem pode enviar solicitações de amizade?</strong> → "Amigos de amigos".</li>
+        </ul>
+        <h3>Bons hábitos nas redes sociais</h3>
+        <ul>
+          <li>🔒 Não publique fotos que mostrem o endereço da sua casa, placa do carro ou documentos.</li>
+          <li>🔒 Não anuncie que vai viajar antes de partir (criminosos monitoram redes sociais).</li>
+          <li>🔒 Não aceite solicitações de amizade de pessoas que não conhece.</li>
+          <li>🔒 Desconfie de promoções, sorteios ou perfis que pedem seus dados.</li>
+          <li>🔒 Se um amigo te mandar algo estranho, ligue para confirmar — a conta dele pode ter sido invadida.</li>
+        </ul>
+        <div class="destaque">💡 Dica extra: revise sua lista de amigos periodicamente. Pessoas que você não conhece mais ou contatos antigos podem ser um risco à sua privacidade.</div>
+        <div class="quiz">
+          <h4>🎉 Parabéns! Você concluiu a Trilha de Navegação Segura!</h4>
+          <p>Desafio final: hoje mesmo, abra o WhatsApp e configure ao menos 3 das opções de privacidade que vimos nesta aula. São 5 minutinhos que fazem uma grande diferença.</p>
+        </div>
+        <div class="fonte">Fonte: GCFGlobal — Como usar as redes sociais com segurança (edu.gcfglobal.org/pt/seguranca-na-internet), Central de Ajuda do WhatsApp, Facebook Privacy Center.</div>
+      `
+    }
+  ],
+  fer: [
+    {
+      titulo:'Conhecendo seu smartphone Android',
+      duracao:'⏱ 20 min',
+      trilha:'📱 Ferramentas Digitais',
+      conteudo:`
+        <h3>O que é um smartphone Android?</h3>
+        <p>Android é o sistema operacional (o "cérebro") da maioria dos celulares vendidos no Brasil — Samsung, Motorola, LG, Xiaomi e outros. Se o seu celular tem a Google Play Store, ele é Android.</p>
+        <h3>Partes fundamentais do celular</h3>
+        <ul>
+          <li><strong>Tela inicial (Home):</strong> onde ficam os ícones dos seus aplicativos.</li>
+          <li><strong>Gaveta de aplicativos:</strong> arraste a tela para cima para ver todos os apps instalados.</li>
+          <li><strong>Barra de notificações:</strong> arraste de cima para baixo para ver mensagens e alertas.</li>
+          <li><strong>Botões de navegação:</strong> Voltar (←), Início (⬤) e Recentes (▭) — na parte de baixo da tela.</li>
+        </ul>
+        <h3>Configurações essenciais para o dia a dia</h3>
+        <ul>
+          <li><strong>Wi-Fi:</strong> Configurações → Wi-Fi → ative e selecione sua rede. Economiza dados móveis.</li>
+          <li><strong>Modo avião:</strong> desliga todas as conexões. Útil em locais sem sinal ou para economizar bateria.</li>
+          <li><strong>Brilho da tela:</strong> diminua o brilho para economizar bateria.</li>
+          <li><strong>Atualização do sistema:</strong> Configurações → Sobre o telefone → Atualização do software. Mantenha sempre atualizado — as atualizações corrigem falhas de segurança.</li>
+        </ul>
+        <h3>A Google Play Store: sua loja de aplicativos</h3>
+        <p>A Play Store é o lugar oficial para instalar aplicativos no Android. Sempre baixe aplicativos por ela — nunca instale aplicativos de sites desconhecidos.</p>
+        <div class="alerta">⚠️ Aplicativos de fora da Play Store podem conter vírus. Se aparecer um aviso pedindo para "instalar de fontes desconhecidas", cancele imediatamente.</div>
+        <h3>Aplicativos essenciais que você deve ter</h3>
+        <ul>
+          <li>📲 <strong>WhatsApp:</strong> comunicação com família e amigos.</li>
+          <li>🌐 <strong>Google Chrome:</strong> para navegar na internet.</li>
+          <li>📧 <strong>Gmail:</strong> e-mail gratuito do Google.</li>
+          <li>🗺️ <strong>Google Maps:</strong> mapas e rotas.</li>
+          <li>🏛️ <strong>gov.br:</strong> acesso a serviços do governo.</li>
+        </ul>
+        <div class="destaque">💡 Dica de bateria: ative o modo de economia de energia em Configurações → Bateria → Modo de economia de energia quando estiver abaixo de 20%.</div>
+        <div class="fonte">Fonte: SERPRO — Curso gratuito Explorando recursos do celular (serpro.gov.br, 2022), GCFGlobal — Smartphones e Tablets, SENAI EAD.</div>
+      `
+    },
+    {
+      titulo:'gov.br: acesse serviços públicos pelo celular',
+      duracao:'⏱ 20 min',
+      trilha:'📱 Ferramentas Digitais',
+      conteudo:`
+        <h3>O que é o gov.br?</h3>
+        <p>O gov.br é a plataforma digital do Governo Federal do Brasil. Por ele, você acessa dezenas de serviços públicos sem precisar ir pessoalmente a uma repartição — economizando tempo, dinheiro com transporte e evitando filas.</p>
+        <h3>O que você pode fazer pelo gov.br</h3>
+        <ul>
+          <li>📋 Emitir a Carteira de Trabalho Digital (CTPS).</li>
+          <li>💊 Agendar consultas pelo SAMU e Saúde Digital.</li>
+          <li>👴 Consultar benefícios do INSS (aposentadoria, auxílio).</li>
+          <li>📄 Pegar extrato do FGTS e do PIS/PASEP.</li>
+          <li>🪪 Fazer a Prova de Vida do INSS pelo celular.</li>
+          <li>📝 Emitir certidões negativas de CPF.</li>
+          <li>🎓 Acessar o ENEM, PROUNI e SISU.</li>
+        </ul>
+        <h3>Como criar sua conta gov.br (passo a passo)</h3>
+        <ul>
+          <li><strong>1.</strong> Baixe o aplicativo "gov.br" na Google Play Store.</li>
+          <li><strong>2.</strong> Toque em "Criar conta".</li>
+          <li><strong>3.</strong> Informe seu CPF e clique em "Continuar".</li>
+          <li><strong>4.</strong> Escolha como validar: pelo banco (se tiver conta digital), por reconhecimento facial ou por biometria no Detran.</li>
+          <li><strong>5.</strong> Crie uma senha forte.</li>
+          <li><strong>6.</strong> Pronto! Sua conta está criada.</li>
+        </ul>
+        <div class="destaque">💡 Nível da conta: a conta gov.br tem 3 níveis (bronze, prata e ouro). Quanto mais alto o nível, mais serviços você pode acessar. Para chegar ao nível ouro, valide pelo reconhecimento facial ou banco.</div>
+        <h3>Prova de Vida do INSS pelo celular</h3>
+        <p>Se você recebe aposentadoria ou benefício do INSS, precisará fazer a Prova de Vida anualmente. Agora pode ser feita pelo aplicativo "Meu INSS" usando reconhecimento facial — sem sair de casa!</p>
+        <p>Passos: baixe "Meu INSS" na Play Store → entre com sua conta gov.br → toque em "Prova de Vida" → siga as instruções para o reconhecimento facial.</p>
+        <div class="quiz">
+          <h4>🧠 Pratique:</h4>
+          <p>Se você ainda não tem conta no gov.br, esta semana é uma boa hora para criar. Peça ajuda a um familiar se precisar. Ter acesso ao gov.br é essencial para exercer sua cidadania digital!</p>
+        </div>
+        <div class="fonte">Fonte: Portal gov.br (gov.br/pt-br), Meu INSS App, GCFGlobal — Serviços Públicos Digitais.</div>
+      `
+    },
+    {
+      titulo:'Aplicativos de banco: segurança e praticidade',
+      duracao:'⏱ 20 min',
+      trilha:'📱 Ferramentas Digitais',
+      conteudo:`
+        <h3>Bancos pelo celular: uma revolução acessível</h3>
+        <p>Hoje é possível fazer quase tudo pelo celular: verificar saldo, pagar contas, fazer transferências via Pix e até solicitar empréstimos. Mas é importante saber usar com segurança.</p>
+        <h3>Como baixar o aplicativo do seu banco com segurança</h3>
+        <ul>
+          <li>Abra a <strong>Google Play Store</strong>.</li>
+          <li>Pesquise o nome do seu banco (ex: "Caixa Econômica", "Bradesco", "Nubank").</li>
+          <li>Verifique se o desenvolvedor é oficial (ex: "Caixa Econômica Federal", "Bradesco S.A.").</li>
+          <li>Verifique se tem muitas avaliações positivas (mais de 1 milhão de downloads).</li>
+          <li>Nunca clique em links de SMS ou WhatsApp para baixar o app do banco.</li>
+        </ul>
+        <div class="alerta">⚠️ Golpe do falso aplicativo: criminosos criam apps parecidos com bancos famosos para roubar seus dados. Sempre baixe pela Play Store buscando diretamente, nunca por link.</div>
+        <h3>O Pix: transferência instantânea e gratuita</h3>
+        <p>O Pix é um sistema de pagamento criado pelo Banco Central do Brasil que permite transferências em segundos, 24 horas por dia, 7 dias por semana, sem custo para pessoa física.</p>
+        <ul>
+          <li><strong>Chave Pix:</strong> pode ser seu CPF, celular, e-mail ou uma chave aleatória gerada pelo banco.</li>
+          <li><strong>Para receber:</strong> compartilhe sua chave Pix.</li>
+          <li><strong>Para pagar:</strong> escaneie o QR Code ou digite a chave Pix do beneficiário.</li>
+        </ul>
+        <div class="destaque">💡 Segurança no Pix: antes de confirmar qualquer Pix, confira o nome do destinatário na tela de confirmação. Se não reconhecer o nome, cancele.</div>
+        <h3>Dicas de segurança ao usar o app do banco</h3>
+        <ul>
+          <li>🔒 Nunca use o app do banco em Wi-Fi público (café, praça, shopping).</li>
+          <li>🔒 Ative o bloqueio por biometria ou PIN no aplicativo.</li>
+          <li>🔒 Nunca compartilhe senha, código ou PIN com ninguém — nem com funcionários do banco.</li>
+          <li>🔒 Saia do aplicativo ao terminar (botão "Sair" ou "Logout").</li>
+          <li>🔒 Se perder o celular, ligue imediatamente ao banco para bloquear o acesso.</li>
+        </ul>
+        <div class="fonte">Fonte: Banco Central do Brasil (bcb.gov.br/estabilidadefinanceira/pix), GCFGlobal — Transações Financeiras Seguras, PROCON Nacional.</div>
+      `
+    },
+    {
+      titulo:'Videochamadas: WhatsApp, Zoom e Google Meet',
+      duracao:'⏱ 20 min',
+      trilha:'📱 Ferramentas Digitais',
+      conteudo:`
+        <h3>Videochamada: ver e falar ao mesmo tempo pela internet</h3>
+        <p>Videochamada é como uma ligação telefônica, mas com vídeo. Você pode ver a pessoa com quem está falando em tempo real. É ótima para falar com parentes distantes, participar de consultas médicas online (telemedicina) ou reuniões de trabalho.</p>
+        <h3>Videochamada pelo WhatsApp (a mais fácil)</h3>
+        <ul>
+          <li>Abra uma conversa com a pessoa que quer chamar.</li>
+          <li>Toque no ícone de câmera 📹 no canto superior direito.</li>
+          <li>A chamada começará. Você pode ativar ou desativar o microfone (🎤) e a câmera (📷) durante a chamada.</li>
+          <li>Para grupo: crie um grupo ou abra um grupo existente → toque no ícone de câmera.</li>
+        </ul>
+        <h3>Participar de uma reunião no Zoom</h3>
+        <p>O Zoom é muito usado em consultas médicas online e cursos. Geralmente você recebe um link ou um código de reunião.</p>
+        <ul>
+          <li>Baixe o "Zoom" na Play Store.</li>
+          <li>Toque em "Entrar em reunião".</li>
+          <li>Digite o <strong>ID da reunião</strong> (número enviado pela outra pessoa).</li>
+          <li>Digite seu nome e toque em "Entrar".</li>
+          <li>Aguarde o anfitrião aceitar sua entrada.</li>
+        </ul>
+        <h3>Participar de uma reunião no Google Meet</h3>
+        <ul>
+          <li>Baixe o "Google Meet" na Play Store (ou acesse meet.google.com pelo navegador).</li>
+          <li>Toque no link da reunião enviado por e-mail ou WhatsApp.</li>
+          <li>Entre com sua conta Google (Gmail).</li>
+          <li>Toque em "Pedir para entrar" e aguarde.</li>
+        </ul>
+        <div class="destaque">💡 Telemedicina: muitos postos de saúde e planos de saúde oferecem consultas por videochamada. Pergunte no seu posto de saúde ou no gov.br sobre essa possibilidade — economiza deslocamento e tempo!</div>
+        <h3>Dicas para uma boa videochamada</h3>
+        <ul>
+          <li>📶 Use Wi-Fi sempre que possível para evitar cortes.</li>
+          <li>💡 Sente-se com a luz de frente, não atrás de você.</li>
+          <li>🔇 Se não estiver falando, silencie o microfone para evitar ruídos.</li>
+          <li>🔋 Deixe o celular carregado ou na tomada durante chamadas longas.</li>
+        </ul>
+        <div class="fonte">Fonte: GCFGlobal — Videoconferências, Central de Ajuda WhatsApp, Zoom Support.</div>
+      `
+    },
+    {
+      titulo:'Documentos e fotos: editar e compartilhar',
+      duracao:'⏱ 25 min',
+      trilha:'📱 Ferramentas Digitais',
+      conteudo:`
+        <h3>Google Docs: escrever documentos no celular</h3>
+        <p>O Google Docs é como o Word (Microsoft), mas gratuito e funciona direto no celular. Você pode escrever cartas, currículos, listas — e tudo fica salvo automaticamente na nuvem.</p>
+        <ul>
+          <li>Baixe "Google Docs" na Play Store.</li>
+          <li>Entre com sua conta Gmail.</li>
+          <li>Toque em "+" para criar um novo documento.</li>
+          <li>Digite seu texto. Para formatar: selecione o texto e use as opções na barra superior.</li>
+          <li>Para compartilhar: toque no ícone de compartilhamento e envie por WhatsApp ou e-mail.</li>
+        </ul>
+        <h3>Digitalizar documentos com o celular</h3>
+        <p>Você pode fotografar um documento (RG, comprovante de residência) e transformar em PDF diretamente pelo celular. Isso é útil para enviar documentos por e-mail ou WhatsApp.</p>
+        <ul>
+          <li>Abra o <strong>Google Drive</strong> no celular.</li>
+          <li>Toque em "+" → "Digitalizar".</li>
+          <li>Fotografe o documento — o app recorta e ajusta automaticamente.</li>
+          <li>Toque em ✔️ para salvar como PDF.</li>
+        </ul>
+        <div class="alerta">⚠️ Cuidado ao enviar documentos: envie cópias de documentos apenas para pessoas ou instituições que você conhece e que realmente precisam. Nunca envie RG ou CPF para grupos do WhatsApp.</div>
+        <h3>Editar fotos no celular</h3>
+        <p>O celular Android já vem com um editor básico na Galeria de fotos. Para edições simples:</p>
+        <ul>
+          <li>Abra a foto na galeria e toque no lápis ✏️ (editar).</li>
+          <li><strong>Cortar:</strong> elimina partes desnecessárias da foto.</li>
+          <li><strong>Brilho/Contraste:</strong> melhora a iluminação.</li>
+          <li><strong>Filtros:</strong> aplica efeitos de cor.</li>
+        </ul>
+        <h3>Compartilhar fotos e arquivos</h3>
+        <ul>
+          <li>📸 Pelo WhatsApp: toque no clipe 📎 → Galeria → selecione as fotos → Enviar.</li>
+          <li>📧 Pelo Gmail: escreva o e-mail → toque no clipe 📎 → selecione o arquivo.</li>
+          <li>☁️ Pelo Google Drive: faça upload do arquivo e compartilhe o link.</li>
+        </ul>
+        <div class="destaque">💡 Backup de fotos: ative o Google Fotos para salvar automaticamente todas as suas fotos na nuvem. Assim, se perder ou quebrar o celular, não perde suas memórias. Abra "Google Fotos" → toque na sua foto de perfil → "Ativar backup".</div>
+        <div class="quiz">
+          <h4>🎉 Parabéns! Você concluiu a Trilha de Ferramentas Digitais!</h4>
+          <p>Agora você tem as ferramentas para usar seu celular com muito mais confiança. Compartilhe o que aprendeu com alguém da sua família!</p>
+        </div>
+        <div class="fonte">Fonte: Google Workspace Ajuda, GCFGlobal — Aplicativos Android, SERPRO — Recursos do Celular.</div>
+      `
+    }
+  ],
+  sus: [
+    {
+      titulo:'Lixo eletrônico: o que é e por que é perigoso',
+      duracao:'⏱ 20 min',
+      trilha:'♻️ Sustentabilidade',
+      conteudo:`
+        <h3>O que é lixo eletrônico (e-lixo)?</h3>
+        <p>Lixo eletrônico, ou e-lixo (do inglês "e-waste"), é qualquer equipamento elétrico ou eletrônico descartado: celulares velhos, computadores quebrados, TVs, geladeiras, pilhas, baterias, cabos, carregadores, roteadores e muito mais.</p>
+        <h3>Por que é um problema tão grave?</h3>
+        <p>O lixo eletrônico é um dos tipos de lixo que mais crescem no mundo. Segundo dados da ONU, o planeta gera mais de 60 milhões de toneladas de e-lixo por ano — e menos de 20% é reciclado corretamente.</p>
+        <ul>
+          <li>☠️ <strong>Metais tóxicos:</strong> celulares e baterias contêm chumbo, mercúrio, cádmio e arsênio. Se jogados em aterros comuns, esses metais contaminam o solo e a água subterrânea.</li>
+          <li>🌡️ <strong>Aquecimento global:</strong> alguns componentes liberam gases que contribuem para o efeito estufa quando incinerados ou depositados incorretamente.</li>
+          <li>💧 <strong>Contaminação da água:</strong> no litoral e em regiões como o Cabo de Santo Agostinho, próxima ao Complexo Portuário de Suape, o descarte inadequado pode afetar rios e o litoral.</li>
+        </ul>
+        <div class="alerta">⚠️ Uma única pilha AA pode contaminar até 600 litros de água. Nunca jogue pilhas no lixo comum!</div>
+        <h3>O Brasil e a lei do lixo eletrônico</h3>
+        <p>A Lei nº 12.305/2010 (Política Nacional de Resíduos Sólidos) obriga fabricantes, distribuidores e varejistas a recolher e dar destinação adequada a produtos eletrônicos. Isso significa que você pode devolver produtos eletrônicos velhos nas lojas onde foram comprados!</p>
+        <div class="destaque">💡 Curiosidade local: Pernambuco tem um dos mais ativos programas de coleta de lixo eletrônico do Nordeste, com pontos no Recife e na Grande Recife, incluindo cidades próximas ao Cabo de Santo Agostinho.</div>
+        <div class="quiz">
+          <h4>🧠 Pense:</h4>
+          <p>Quantos celulares velhos você ou sua família têm guardados em casa "para ver se conserta"? Esses aparelhos têm materiais valiosos que podem ser recuperados e reutilizados — e você pode contribuir para isso na próxima aula!</p>
+        </div>
+        <div class="fonte">Fonte: ONU Meio Ambiente (unep.org), SENAI — Curso Educação Ambiental (EAD gratuito, 14h), Lei nº 12.305/2010, IFMG — Gestão Ambiental e Sustentabilidade.</div>
+      `
+    },
+    {
+      titulo:'Os 5 Rs: Recusar, Reduzir, Reutilizar, Reciclar e Repensar',
+      duracao:'⏱ 20 min',
+      trilha:'♻️ Sustentabilidade',
+      conteudo:`
+        <h3>O que são os 5 Rs?</h3>
+        <p>Os 5 Rs são uma metodologia de sustentabilidade que vai além da famosa trilogia "Reduzir, Reutilizar, Reciclar". Eles nos ensinam a pensar antes de consumir, diminuindo o impacto ambiental do nosso dia a dia.</p>
+        <h3>1. 🚫 RECUSAR</h3>
+        <p>O primeiro passo é recusar produtos desnecessários ou que causam muito impacto ambiental. Na prática:</p>
+        <ul>
+          <li>Recuse sacolas plásticas descartáveis — use ecobag.</li>
+          <li>Recuse canudos plásticos e embalagens desnecessárias.</li>
+          <li>Não compre eletrônicos por impulso — pense se realmente precisa.</li>
+        </ul>
+        <h3>2. 📉 REDUZIR</h3>
+        <p>Consumir menos é sempre a melhor opção. Para eletrônicos e energia:</p>
+        <ul>
+          <li>Reduza o brilho do celular para economizar bateria.</li>
+          <li>Desligue aparelhos da tomada quando não estiver usando (televisão, carregadores).</li>
+          <li>Prefira LEDs a lâmpadas comuns: consomem 80% menos energia.</li>
+        </ul>
+        <h3>3. 🔄 REUTILIZAR</h3>
+        <p>Antes de descartar, pense: posso usar de outra forma?</p>
+        <ul>
+          <li>Celular antigo pode virar câmera de segurança doméstica, rádio ou GPS.</li>
+          <li>Cabos e acessórios de eletrônicos podem ser doados.</li>
+          <li>Embalagens de papelão podem virar organizadores e artesanato.</li>
+        </ul>
+        <h3>4. ♻️ RECICLAR</h3>
+        <p>Quando não dá para reaproveitar, recicle. O descarte correto de eletrônicos permite que metais raros (ouro, prata, cobre) sejam recuperados e reaproveitados na fabricação de novos produtos.</p>
+        <ul>
+          <li>Leve pilhas e baterias para supermercados que tenham pontos de coleta.</li>
+          <li>Leve celulares velhos a lojas de operadoras ou postos de coleta.</li>
+          <li>Verifique os pontos de coleta na seção do mapa deste site!</li>
+        </ul>
+        <h3>5. 💭 REPENSAR</h3>
+        <p>O quinto R é sobre mudar a mentalidade: questionar nosso modelo de consumo. Antes de comprar algo novo, pergunte-se:</p>
+        <ul>
+          <li>Eu realmente preciso disso?</li>
+          <li>Existe uma versão usada ou recondicionada disponível?</li>
+          <li>Qual é o impacto ambiental deste produto?</li>
+        </ul>
+        <div class="destaque">💡 Economia de energia em casa: desligar aparelhos do modo "standby" (luz vermelha) pode reduzir até 10% da sua conta de luz. Desligue da tomada quando não usar!</div>
+        <div class="fonte">Fonte: SENAI — Curso Educação Ambiental (ead.ms.senai.br), Sebrae Centro de Sustentabilidade (plataforma.sustentabilidade.sebrae.com.br), IFMG — Gestão Ambiental 30h.</div>
+      `
+    },
+    {
+      titulo:'Como prolongar a vida do seu celular e economizar',
+      duracao:'⏱ 20 min',
+      trilha:'♻️ Sustentabilidade',
+      conteudo:`
+        <h3>Por que cuidar do celular é uma atitude sustentável?</h3>
+        <p>Cada celular novo produzido consome grande quantidade de água, minerais raros e energia. Prolongar a vida do seu aparelho reduz a demanda por novos recursos naturais e diminui o lixo eletrônico. Um celular bem cuidado pode durar o dobro do tempo!</p>
+        <h3>Cuidados com a bateria (a parte que mais desgasta)</h3>
+        <ul>
+          <li>🔋 Não deixe a bateria descarregar completamente com frequência — carregue quando chegar a 20%.</li>
+          <li>🔋 Não deixe carregando a noite toda todo dia — tire da tomada quando chegar a 100%.</li>
+          <li>🔋 Evite usar o celular enquanto carrega (gera calor e desgasta a bateria).</li>
+          <li>🔋 Use sempre o carregador original ou certificado — carregadores baratos podem danificar a bateria.</li>
+          <li>🔋 Calor é inimigo da bateria: não deixe o celular no sol ou dentro do carro quente.</li>
+        </ul>
+        <h3>Cuidados com a tela</h3>
+        <ul>
+          <li>🛡️ Use película protetora e capa — substituir a tela pode custar até 60% do valor do aparelho.</li>
+          <li>🛡️ Limpe com pano de microfibra seco — evite produtos de limpeza que podem danificar o revestimento.</li>
+          <li>🛡️ Evite o calor excessivo e não coloque no bolso com moedas ou chaves.</li>
+        </ul>
+        <h3>Manutenção digital: deixe o celular mais rápido</h3>
+        <ul>
+          <li>🗑️ Apague aplicativos que não usa — libera espaço e memória.</li>
+          <li>🗑️ Limpe o cache regularmente: Configurações → Armazenamento → Limpar cache.</li>
+          <li>📲 Mantenha o sistema e aplicativos atualizados — as atualizações melhoram o desempenho.</li>
+          <li>🔄 Reinicie o celular uma vez por semana — ajuda a liberar memória.</li>
+        </ul>
+        <h3>Quando é hora de consertar (não jogar fora)</h3>
+        <p>Muitos problemas comuns têm solução simples e barata:</p>
+        <ul>
+          <li>Bateria ruim → troca de bateria (muito mais barato que celular novo).</li>
+          <li>Tela trincada → troca de tela.</li>
+          <li>Celular lento → reset de fábrica (apaga tudo e restaura como novo — faça backup antes!).</li>
+        </ul>
+        <div class="destaque">💡 Antes de comprar um celular novo, consulte uma assistência técnica. Muitas vezes, com R$100 a R$200, o celular antigo volta a funcionar perfeitamente — e o planeta agradece!</div>
+        <div class="fonte">Fonte: SENAI-SP — Cursos Economia Circular (sp.senai.br/cursos-sobre-esg-online), Sebrae Sustentabilidade, GCFGlobal.</div>
+      `
+    },
+    {
+      titulo:'Descarte correto e pontos de coleta no Cabo de Santo Agostinho',
+      duracao:'⏱ 20 min',
+      trilha:'♻️ Sustentabilidade',
+      conteudo:`
+        <h3>Como descartar eletrônicos corretamente</h3>
+        <p>Quando um eletrônico não tem mais conserto, é hora de descartá-lo de forma responsável. O descarte correto garante que metais valiosos sejam recuperados e que substâncias tóxicas não contaminem o meio ambiente.</p>
+        <h3>O que pode ser entregue nos pontos de coleta</h3>
+        <ul>
+          <li>📱 Celulares e smartphones (mesmo quebrados)</li>
+          <li>🔋 Baterias de celular e de notebook</li>
+          <li>🔌 Carregadores e cabos</li>
+          <li>💡 Pilhas AA, AAA, C, D e de botão</li>
+          <li>🖥️ Computadores e notebooks</li>
+          <li>📺 Televisores (LCD, LED, plasma)</li>
+          <li>🖨️ Impressoras e scanners</li>
+          <li>📻 Rádios e aparelhos de som</li>
+        </ul>
+        <div class="alerta">⚠️ NUNCA descarte pilhas e baterias no lixo comum! Jogue no lixo comum apenas o que é inorgânico e não contém substâncias tóxicas. Para dúvidas, leve ao ponto de coleta.</div>
+        <h3>Pontos de coleta no Cabo de Santo Agostinho e arredores</h3>
+        <ul>
+          <li>📍 <strong>Ecoponto Centro</strong> — pilhas, baterias e pequenos eletrônicos. Seg.–sáb., 8h–17h. (Ver mapa na seção Sustentabilidade do site)</li>
+          <li>📍 <strong>E.M. Vista Alegre</strong> — celulares e cabos durante campanhas trimestrais.</li>
+          <li>📍 <strong>Assoc. Moradores Suape</strong> — ponto comunitário. Quartas-feiras.</li>
+          <li>📍 <strong>Supermercados:</strong> muitas redes como Atacadão, Extra e Carrefour têm coletores de pilhas na entrada das lojas.</li>
+          <li>📍 <strong>Lojas de operadoras:</strong> Claro, Vivo e TIM são obrigadas por lei a receber celulares antigos para descarte.</li>
+        </ul>
+        <h3>Doação: uma forma ainda melhor que reciclar</h3>
+        <p>Se o aparelho ainda funciona, considere doar antes de descartar:</p>
+        <ul>
+          <li>🏫 Escolas públicas e bibliotecas comunitárias recebem doações de tablets e computadores.</li>
+          <li>👴 Projetos sociais para idosos precisam de celulares simples para oficinas de inclusão digital.</li>
+          <li>🤝 Associações de moradores podem conectar quem tem aparelhos para doação com quem precisa.</li>
+        </ul>
+        <div class="destaque">💡 Antes de entregar ou vender um celular, faça um reset de fábrica (Configurações → Geral → Redefinir → Redefinir para os padrões de fábrica). Isso apaga todos os seus dados pessoais do aparelho.</div>
+        <div class="quiz">
+          <h4>🎉 Parabéns! Você concluiu a Trilha de Sustentabilidade!</h4>
+          <p>Você está mais preparado para cuidar do planeta e da sua comunidade. Que tal organizar uma campanha de coleta de pilhas na sua escola, associação de moradores ou com vizinhos? Pequenas ações, grande impacto!</p>
+        </div>
+        <div class="fonte">Fonte: SENAI — Consumo Consciente de Energia e Educação Ambiental, Lei 12.305/2010, Sebrae Sustentabilidade, IFMG — Gestão Ambiental.</div>
+      `
+    }
+  ]
+};
+
+// Mapeamento: qual trilha tem quantas aulas e qual índice de progresso
+const trilhaConfig = {
+  nav: { num: 1, total: 4, ids: ['ai1-1','ai1-2','ai1-3','ai1-4'] },
+  fer: { num: 2, total: 5, ids: ['ai2-1','ai2-2','ai2-3','ai2-4','ai2-5'] },
+  sus: { num: 3, total: 4, ids: ['ai3-1','ai3-2','ai3-3','ai3-4'] }
+};
+
+function atualizarTodosProgressos(){
+  ['nav','fer','sus'].forEach(t=>{
+    const cfg = trilhaConfig[t];
+    let concluidas = 0;
+    cfg.ids.forEach((id,i)=>{
+      const chave = t+'-'+i;
+      const el = document.getElementById(id);
+      if(el){
+        if(progressoAulas[chave]){
+          el.classList.add('concluida');
+          el.querySelector('.aula-status').textContent = '✅';
+          concluidas++;
+        } else {
+          el.classList.remove('concluida');
+          el.querySelector('.aula-status').textContent = '📖';
+        }
+      }
+    });
+    const pct = Math.round((concluidas/cfg.total)*100);
+    const fill = document.getElementById('prog-fill-'+cfg.num);
+    const pctEl = document.getElementById('prog-pct-'+cfg.num);
+    if(fill) fill.style.width = pct+'%';
+    if(pctEl) pctEl.textContent = pct===0 ? 'Ainda não iniciado' : (pct===100 ? '🎉 Trilha concluída!' : pct+'% concluído');
+  });
+}
+
+// ── MODAL AULA ────────────────────────────────
+const aulaOverlay = document.getElementById('aulaOverlay');
+
+function abrirAula(trilha, idx){
+  if(!usuarioLogado){ openModal('login'); return; }
+  trilhaAtual = trilha;
+  aulaAtualIdx = idx;
+  renderAula();
+  aulaOverlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  aulaOverlay.querySelector('.aula-close').focus();
+}
+
+function fecharAula(){
+  aulaOverlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+aulaOverlay.addEventListener('click',e=>{ if(e.target===aulaOverlay) fecharAula(); });
+
+function renderAula(){
+  const aulas = aulasData[trilhaAtual];
+  const aula = aulas[aulaAtualIdx];
+  document.getElementById('aula-titulo-modal').textContent = aula.titulo;
+  document.getElementById('aula-trilha-label').textContent = aula.trilha;
+  document.getElementById('aula-duracao-label').textContent = aula.duracao;
+  document.getElementById('aula-conteudo').innerHTML = aula.conteudo;
+  document.getElementById('aula-num-label').textContent = 'Aula '+(aulaAtualIdx+1)+' de '+aulas.length;
+  // botões navegar
+  document.getElementById('btnAulaAnterior').disabled = aulaAtualIdx === 0;
+  document.getElementById('btnAulaProxima').disabled = aulaAtualIdx === aulas.length-1;
+  // botão concluir
+  const chave = trilhaAtual+'-'+aulaAtualIdx;
+  const btnC = document.getElementById('btnConcluir');
+  if(progressoAulas[chave]){
+    btnC.textContent = '✅ Concluída';
+    btnC.style.background = 'var(--muted)';
+    btnC.disabled = true;
+  } else {
+    btnC.textContent = '✅ Marcar como concluída';
+    btnC.style.background = '';
+    btnC.disabled = false;
+  }
+  aulaOverlay.scrollTop = 0;
+}
+
+function navAula(dir){
+  const aulas = aulasData[trilhaAtual];
+  const novo = aulaAtualIdx + dir;
+  if(novo >= 0 && novo < aulas.length){
+    aulaAtualIdx = novo;
+    renderAula();
+    document.querySelector('.aula-modal').scrollTop = 0;
+  }
+}
+
+function concluirAula(){
+  const chave = trilhaAtual+'-'+aulaAtualIdx;
+  progressoAulas[chave] = true;
+  if(usuarioLogado) sessionStorage.setItem('prog_'+usuarioLogado, JSON.stringify(progressoAulas));
+  atualizarTodosProgressos();
+  renderAula();
+  // avançar automaticamente se não for a última
+  const aulas = aulasData[trilhaAtual];
+  if(aulaAtualIdx < aulas.length - 1){
+    setTimeout(()=>navAula(1), 600);
+  }
+}
+</script>
+</body>
+</html>
